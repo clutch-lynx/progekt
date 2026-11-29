@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Товар — COLLECTOR'S HUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="nav-container"></div>
+
+  <main class="section-sm" style="padding-top: 100px;">
+    <div class="container">
+
+      <!-- Breadcrumb -->
+      <nav style="margin-bottom: 32px; font-size: 0.85rem; color: var(--text2);">
+        <a href="index.html" style="color: var(--text2);">Головна</a>
+        <span style="margin: 0 8px; color: var(--gray2);">›</span>
+        <a href="catalog.html" style="color: var(--text2);">Каталог</a>
+        <span style="margin: 0 8px; color: var(--gray2);">›</span>
+        <span id="breadcrumb-name" style="color: var(--gold);">Товар</span>
+      </nav>
+
+      <!-- Product Detail -->
+      <div class="product-detail" id="product-detail">
+        <!-- Gallery -->
+        <div class="gallery" id="product-gallery">
+          <div class="gallery-main" id="gallery-main">
+            <img id="main-img" src="" alt="">
+          </div>
+          <div class="gallery-thumbs" id="gallery-thumbs"></div>
+        </div>
+
+        <!-- Info -->
+        <div class="product-detail-info" id="product-info"></div>
+      </div>
+
+      <!-- Error state -->
+      <div id="product-error" class="empty-state" style="display:none;">
+        <div class="empty-icon">🔍</div>
+        <div class="empty-title">Товар не знайдено</div>
+        <div class="empty-desc">Перевірте правильність посилання або поверніться до каталогу.</div>
+        <a href="catalog.html" class="btn btn-gold">До каталогу</a>
+      </div>
+
+      <!-- Tabs Section -->
+      <div id="tabs-section" style="display:none; margin-top: 60px;">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="description">Опис</button>
+          <button class="tab-btn" data-tab="specs">Характеристики</button>
+          <button class="tab-btn" data-tab="reviews">Відгуки</button>
+        </div>
+        <div class="tab-panel active" id="tab-description"></div>
+        <div class="tab-panel" id="tab-specs"></div>
+        <div class="tab-panel" id="tab-reviews"></div>
+      </div>
+
+      <!-- Related Products -->
+      <div id="related-section" style="display:none; margin-top: 60px;">
+        <h2 class="section-title">Схожі товари</h2>
+        <div class="products-grid" id="related-grid"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

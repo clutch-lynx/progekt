@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COLLECTOR'S HUB — Преміальний магазин колекційних фігурок</title>
+  <meta name="description" content="Найбільший магазин колекційних іграшок та фігурок в Україні. Funko POP!, аніме, Marvel, DC, LEGO та рідкісні видання." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0d0d0d 0%, #1a0a2e 35%, #0d1a2e 65%, #0d0d0d 100%);
+      z-index: 0;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 60%, rgba(109,40,217,0.15) 0%, transparent 65%);
+      animation: heroGlow 8s ease-in-out infinite alternate;
+    }
+    @keyframes heroGlow {
+      0%   { opacity: 0.7; transform: scale(1); }
+      100% { opacity: 1;   transform: scale(1.08); }
+    }
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .hero-particles span {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0;
+      animation: particle 6s infinite;
+    }
+    @keyframes particle {
+      0%   { opacity: 0; transform: translateY(0) scale(0); }
+      20%  { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.5); }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .hero-text {}
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 100px;
+      padding: 6px 16px;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.08;
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+    .hero-title .gold { color: var(--gold); }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text2);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .hero-stat:hover {
+      border-color: rgba(201,168,76,0.4);
+      background: rgba(201,168,76,0.05);
+      transform: translateY(-2px);
+    }
+    .hero-stat-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .hero-stat-label { font-size: 0.8rem; color: var(--text2); margin-top: 4px; }
+
+    /* Hero Visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.15);
+      animation: ringPulse 4s ease-in-out infinite;
+    }
+    .hero-ring:nth-child(1) { width: 300px; height: 300px; animation-delay: 0s; }
+    .hero-ring:nth-child(2) { width: 420px; height: 420px; animation-delay: 0.6s; border-style: dashed; }
+    .hero-ring:nth-child(3) { width: 540px; height: 540px; animation-delay: 1.2s; }
+    @keyframes ringPulse {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50%       { opacity: 0.8; transform: scale(1.03); }
+    }
+    .hero-center-card {
+      position: relative;
+      width: 280px;
+      height: 360px;
+      background: linear-gradient(145deg, rgba(201,168,76,0.08), rgba(109,40,217,0.08));
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5), inset 0 0 60px rgba(201,168,76,0.03);
+    }
+    .hero-center-icon {
+      font-size: 5rem;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 0 20px rgba(201,168,76,0.5));
+    }
+    .hero-center-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .hero-center-sub { font-size: 0.85rem; color: var(--text2); }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .section-desc { font-size: 1rem; color: var(--text2); max-width: 540px; margin: 0 auto; line-height: 1.6; }
+
+    /* ===== CATEGORIES GRID ===== */
+    .categories-section { padding: 100px 0; }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 20px;
+    }
+    .category-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: var(--text);
+      display: block;
+    }
+    .category-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(201,168,76,0.3);
+      background: linear-gradient(145deg, rgba(201,168,76,0.07), var(--card));
+      color: var(--text);
+      text-decoration: none;
+    }
+    .category-icon { font-size: 2.4rem; margin-bottom: 10px; display: block; }
+    .category-label { font-size: 0.82rem; font-weight: 600; }
+
+    /* ===== PRODUCTS GRID ===== */
+    .products-section { padding: 100px 0; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 28px;
+    }
+
+    /* ===== PROMO BANNERS ===== */
+    .promo-section { padding: 80px 0; }
+    .promo-banners {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .promo-banner {
+      border-radius: 24px;
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .promo-banner:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+    .promo-banner.gold-banner {
+      background: linear-gradient(135deg, #1a1200 0%, #3d2900 40%, #c9a84c 100%);
+      border: 1px solid rgba(201,168,76,0.4);
+    }
+    .promo-banner.purple-banner {
+      background: linear-gradient(135deg, #0d0020 0%, #2a0060 40%, #7c3aed 100%);
+      border: 1px solid rgba(109,40,217,0.4);
+    }
+    .promo-banner.blue-banner {
+      background: linear-gradient(135deg, #000d1a 0%, #001f3f 40%, #0ea5e9 100%);
+      border: 1px solid rgba(14,165,233,0.4);
+    }
+    .promo-banner-icon {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 4rem;
+      opacity: 0.3;
+    }
+    .promo-banner-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 8px;
+    }
+    .promo-banner-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .promo-banner-sub { font-size: 0.85rem; opacity: 0.75; margin-bottom: 20px; }
+    .promo-banner a { color: #fff; display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; }
+    .promo-banner a:hover { text-decoration: none; gap: 12px; }
+
+    /* ===== COUNTDOWN SECTION ===== */
+    .limited-section { padding: 100px 0; }
+    .limited-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .limited-countdown-wrap {
+      text-align: right;
+    }
+    .limited-countdown-label {
+      font-size: 0.8rem;
+      color: var(--text2);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .countdown-row {
+      display: flex;
+      gap: 12px;
+    }
+    .countdown-item {
+      background: var(--card);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: center;
+      min-width: 64px;
+    }
+    .countdown-item strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .countdown-item span { font-size: 0.7rem; color: var(--text2); text-transform: uppercase; }
+
+    /* ===== SALE SECTION ===== */
+    .sale-section { padding: 100px 0; background: linear-gradient(180deg, transparent 0%, rgba(201,168,76,0.03) 50%, transparent 100%); }
+
+    /* ===== RARE SECTION ===== */
+    .rare-section { padding: 100px 0; }
+    .rare-section .section-title { background: linear-gradient(135deg, #fff 0%, var(--gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* ===== NEW ARRIVALS ===== */
+    .new-section { padding: 100px 0; }
+
+    /* ===== COMING SOON ===== */
+    .soon-section { padding: 100px 0; background: linear-gradient(180deg, transparent 0%, rgba(109,40,217,0.04) 50%, transparent 100%); }
+
+    /* ===== YOU MAY ALSO LIKE ===== */
+    .also-like-section { padding: 100px 0; }
+
+    /* ===== SEE MORE BUTTON ROW ===== */
+    .see-more-row { text-align: center; margin-top: 40px; }
+
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; }
+      .hero-visual { display: none; }
+      .promo-banners { grid-template-columns: 1fr 1fr; }
+      .promo-banners .promo-banner:last-child { grid-column: span 2; }
+    }
+    @media (max-width: 768px) {
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .promo-banners { grid-template-columns: 1fr; }
+      .promo-banners .promo-banner:last-child { grid-column: span 1; }
+      .products-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+      .limited-header-row { flex-direction: column; align-items: flex-start; }
+      .limited-countdown-wrap { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV INJECTION POINT -->
+  <div id="nav-container"></div>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero-section">
+      <div class="hero-bg"></div>
+      <div class="hero-particles" id="hero-particles"></div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Преміальний магазин колекціонерів
+          </div>
+          <h1 class="hero-title">
+            Знайди свою<br/><span class="gold">ідеальну</span><br/>фігурку
+          </h1>
+          <p class="hero-subtitle">
+            Рідкісні та лімітовані видання з усього світу. Funko POP!, аніме-фігурки, Marvel, DC, LEGO та справжні раритети для справжніх колекціонерів.
+          </p>
+          <div class="hero-buttons">
+            <a href="catalog.html" class="btn btn-gold btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Переглянути каталог
+            </a>
+            <a href="catalog.html?filter=rare" class="btn btn-outline btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Рідкісні знахідки
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-value">5000+</div>
+              <div class="hero-stat-label">Фігурок у каталозі</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">500+</div>
+              <div class="hero-stat-label">Брендів та серій</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">50K+</div>
+              <div class="hero-stat-label">Задоволених покупців</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">4.9★</div>
+              <div class="hero-stat-label">Середній рейтинг</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-ring"></div>
+          <div class="hero-ring"></div>
+          <div class="hero-ring"></div>
+          <div class="hero-center-card">
+            <div class="hero-center-icon">🏆</div>
+            <div class="hero-center-title">Преміальна колекція</div>
+            <div class="hero-center-sub">Рідкісні та лімітовані видання з усього світу</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROMO BANNERS ===== -->
+    <section class="promo-section container anim">
+      <div class="promo-banners">
+        <div class="promo-banner gold-banner">
+          <div class="promo-banner-icon">💎</div>
+          <div class="promo-banner-eyebrow">Ексклюзив</div>
+          <div class="promo-banner-title">Рідкісні знахідки</div>
+          <div class="promo-banner-sub">Лімітовані серії, яких більше не буде</div>
+          <a href="catalog.html?filter=rare">Дивитись →</a>
+        </div>
+        <div class="promo-banner purple-banner">
+          <div class="promo-banner-icon">⚡</div>
+          <div class="promo-banner-eyebrow">Гаряча акція</div>
+          <div class="promo-banner-title">До -25% знижки</div>
+          <div class="promo-banner-sub">Використай промокод COLLECTOR10</div>
+          <a href="catalog.html?filter=sale">Всі акції →</a>
+        </div>
+        <div class="promo-banner blue-banner">
+          <div class="promo-banner-icon">🚀</div>
+          <div class="promo-banner-eyebrow">Новинки</div>
+          <div class="promo-banner-title">Щойно в каталозі</div>
+          <div class="promo-banner-sub">Нові надходження щотижня</div>
+          <a href="catalog.html?filter=new">Нові →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CATEGORIES ===== -->
+    <section class="categories-section">
+      <div class="container">
+        <div class="section-header anim">
+          <div class="section-eyebrow">Категорії</div>
+          <h2 class="section-title">Знайди своє</h2>
+          <p class="section-desc">Від Funko POP! до преміальних статуеток Hot Toys — у нас є все для справжнього колекціонера</p>
+        </div>
+        <div class="categories-grid" id="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURED PRODUCTS ===== -->
+    <section class="products-section">
+      <div class="container">
+        <div class="section-header anim">
+          <div class="section-eyebrow">Вибір редакції</div>
+          <h2 class="section-title">Рекомендовані</h2>
+          <p class="section-desc">Найпопулярніші та найвисокооцінені фігурки від нашого каталогу</p>
+        </div>
+        <div class="products-grid" id="featured-grid"></div>
+        <div class="see-more-row anim">
+          <a href="catalog.html" class="btn btn-outline btn-lg">Весь каталог →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NEW ARRIVALS ===== -->
+    <section class="new-section">
+      <div class="container">
+        <div class="section-header anim">
+          <div class="section-eyebrow">NEW</div>
+          <h2 class="section-title">Нові надходження</h2>
+          <p class="section-desc">Щойно з'явились у нашому магазині</p>
+        </div>
+        <div class="products-grid" id="new-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== LIMITED EDITIONS ===== -->
+    <section class="limited-section">
+      <div class="container">
+        <div class="limited-header-row anim">
+          <div>
+            <div class="section-eyebrow">⏳ Limited Edition</div>
+            <h2 class="section-title">Лімітовані видання</h2>
+            <p class="section-desc" style="text-align:left">Лічені екземпляри. Не пропусти свій шанс!</p>
+          </div>
+          <div class="limited-countdown-wrap">
+            <div class="limited-countdown-label">Акція закінчується через</div>
+            <div class="countdown-row" id="countdown-timer"></div>
+          </div>
+        </div>
+        <div class="products-grid" id="limited-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== RARE FINDS ===== -->
+    <section class="rare-section">
+      <div class="container">
+        <div class="section-header anim">
+          <div class="section-eyebrow">💎 Rarefied</div>
+          <h2 class="section-title">Рідкісні знахідки</h2>
+          <p class="section-desc">Унікальні предмети колекції, які важко знайти будь-де ще</p>
+        </div>
+        <div class="products-grid" id="rare-grid"></div>
+        <div class="see-more-row anim">
+          <a href="catalog.html?filter=rare" class="btn btn-outline btn-lg">Всі рідкісні →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SALE SECTION ===== -->
+    <section class="sale-section">
+      <div class="container">
+        <div class="section-header anim">
+          <div class="section-eyebrow">🔥 Акції</div>
+          <h2 class="section-title">Гарячі знижки</h2>
+          <p class="section-desc">Вигідні пропозиції — встигни купити зі знижкою</p>
+        </div>
+        <div class="products-grid" id="sale-grid"></div>
+        <div class="see-more-row anim">
+          <a href="catalog.html?filter=sale" class="btn btn-gold btn-lg">Всі акції →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMING SOON ===== -->
+    <section class="soon-section">
+      <div class="container">
+        <div class="section-header anim">
+          <div class="section-eyebrow">🚀 Незабаром</div>
+          <h2 class="section-title">Скоро в продажу</h2>
+          <p class="section-desc">Очікувані новинки — відстежуй та не пропусти старт продажів</p>
+        </div>
+        <div class="products-grid" id="soon-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== YOU MAY ALSO LIKE ===== -->
+    <section class="also-like-section">
+      <div class="container">
+        <div class="section-header anim">
+          <div class="section-eyebrow">✨ Персональне</div>
+          <h2 class="section-title">Вам може сподобатись</h2>
+          <p class="section-desc">Добірка на основі популярних категорій</p>
+        </div>
+        <div class="products-grid" id="also-like-grid"></div>
+        <div class="see-more-row anim">
+          <a href="catalog.html" class="btn btn-outline btn-lg">Показати більше →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER INJECTION POINT -->
+  <div id="footer-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
