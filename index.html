@@ -25,6 +25,12 @@
       background: linear-gradient(135deg, #0d0d0d 0%, #1a0a2e 35%, #0d1a2e 65%, #0d0d0d 100%);
       z-index: 0;
     }
+    [data-theme="light"] .hero-bg {
+      background: linear-gradient(135deg, #f8f6f2 0%, #efe6d5 45%, #e8e2f4 100%);
+    }
+    [data-theme="light"] .hero-stat {
+      background: rgba(255,255,255,0.75);
+    }
     .hero-bg::before {
       content: '';
       position: absolute;
@@ -347,7 +353,13 @@
 
     /* ===== RARE SECTION ===== */
     .rare-section { padding: 100px 0; }
-    .rare-section .section-title { background: linear-gradient(135deg, #fff 0%, var(--gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .rare-section .section-title { background: linear-gradient(135deg, var(--text) 0%, var(--gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* ===== POKEMON TCG SECTION ===== */
+    .pokemon-section {
+      padding: 100px 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(250,204,21,0.04) 50%, transparent 100%);
+    }
 
     /* ===== NEW ARRIVALS ===== */
     .new-section { padding: 100px 0; }
@@ -491,6 +503,21 @@
         <div class="products-grid" id="featured-grid"></div>
         <div class="see-more-row anim">
           <a href="catalog.html" class="btn btn-outline btn-lg">Весь каталог →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== POKEMON CARDS SHOWCASE ===== -->
+    <section class="pokemon-section">
+      <div class="container">
+        <div class="section-header anim">
+          <div class="section-eyebrow">🃏 Pokémon TCG Vault</div>
+          <h2 class="section-title">Колекційні картки Pokémon</h2>
+          <p class="section-desc">Рідкісні Alt Art, Secret Rare, промо-картки Van Gogh та запечатані дисплеї бустерів у протекторах</p>
+        </div>
+        <div class="products-grid" id="pokemon-grid"></div>
+        <div class="see-more-row anim">
+          <a href="pokemon-cards.html" class="btn btn-gold btn-lg">Перейти у вкладку Картки Pokémon →</a>
         </div>
       </div>
     </section>

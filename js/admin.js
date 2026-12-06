@@ -507,23 +507,52 @@ function productFormHTML(prefix, data) {
       </label>
     </div>
 
-    <div class="form-section-title">🖼️ Зображення</div>
+    <div class="form-section-title">🖼️ Зображення (URL або завантаження файлу)</div>
     <div class="form-grid-3">
       <div class="form-group">
-        <label class="form-label">Зображення 1 (URL) *</label>
-        <input type="text" class="form-control" id="${prefix}-img1" placeholder="https://..." value="${escHtml((d.images && d.images[0]) || '')}" oninput="updateImgPreview('${prefix}')">
+        <label class="form-label">Зображення 1 *</label>
+        <input type="text" class="form-control" id="${prefix}-img1" placeholder="URL або завантажте файл" value="${escHtml((d.images && d.images[0]) || '')}" oninput="updateImgPreview('${prefix}')">
+        <label class="btn btn-dark btn-sm" style="margin-top:8px;cursor:pointer;">
+          📁 Завантажити фото
+          <input type="file" accept="image/*" style="display:none;" onchange="handleAdminImageUpload(event, '${prefix}', 1)">
+        </label>
         <img id="${prefix}-img-preview" class="img-preview ${(d.images && d.images[0]) ? '' : 'hidden'}" src="${(d.images && d.images[0]) ? escHtml(d.images[0]) : ''}" alt="Preview">
       </div>
       <div class="form-group">
-        <label class="form-label">Зображення 2 (URL)</label>
-        <input type="text" class="form-control" id="${prefix}-img2" placeholder="https://..." value="${escHtml((d.images && d.images[1]) || '')}">
+        <label class="form-label">Зображення 2</label>
+        <input type="text" class="form-control" id="${prefix}-img2" placeholder="URL або завантажте файл" value="${escHtml((d.images && d.images[1]) || '')}">
+        <label class="btn btn-dark btn-sm" style="margin-top:8px;cursor:pointer;">
+          📁 Завантажити фото
+          <input type="file" accept="image/*" style="display:none;" onchange="handleAdminImageUpload(event, '${prefix}', 2)">
+        </label>
       </div>
       <div class="form-group">
-        <label class="form-label">Зображення 3 (URL)</label>
-        <input type="text" class="form-control" id="${prefix}-img3" placeholder="https://..." value="${escHtml((d.images && d.images[2]) || '')}">
+        <label class="form-label">Зображення 3</label>
+        <input type="text" class="form-control" id="${prefix}-img3" placeholder="URL або завантажте файл" value="${escHtml((d.images && d.images[2]) || '')}">
+        <label class="btn btn-dark btn-sm" style="margin-top:8px;cursor:pointer;">
+          📁 Завантажити фото
+          <input type="file" accept="image/*" style="display:none;" onchange="handleAdminImageUpload(event, '${prefix}', 3)">
+        </label>
       </div>
     </div>
   `;
+}
+
+function handleAdminImageUpload(event, prefix, slot) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) {
+    toast('Максимальний розмір файлу — 2 МБ', 'error');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const inp = document.getElementById(`${prefix}-img${slot}`);
+    if (inp) inp.value = reader.result;
+    if (slot === 1) updateImgPreview(prefix);
+    toast('Фото завантажено ✅', 'success');
+  };
+  reader.readAsDataURL(file);
 }
 
 function attachImagePreview(prefix) {

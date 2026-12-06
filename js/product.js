@@ -3,46 +3,55 @@
 // ============================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  initTheme();
-
-  // Inject nav & footer
-  document.getElementById('nav-container').innerHTML = navHTML('catalog');
-  document.getElementById('footer-container').innerHTML = footerHTML();
-  updateCartBadge();
-  updateFavBadge();
-  updateAuthUI();
-  initScrollAnim();
-  setTimeout(hideLoader, 500);
-
-  // Nav search
-  const searchInput = document.getElementById('nav-search-input');
-  if (searchInput) {
-    searchInput.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && searchInput.value.trim()) {
-        window.location.href = `catalog.html?search=${encodeURIComponent(searchInput.value.trim())}`;
-      }
-    });
-  }
-
-  // Read product id from URL
   const params = new URLSearchParams(window.location.search);
-  const id = parseInt(params.get('id'));
+  const id = parseInt(params.get('id'), 10);
 
   if (!id) {
+    document.getElementById('nav-container').innerHTML = navHTML('catalog');
+    document.getElementById('footer-container').innerHTML = footerHTML();
+    initSharedUI();
     showError();
     return;
   }
 
-  const product = PRODUCTS.find(p => p.id === id);
+  const product = getProductById(id);
   if (!product) {
+    document.getElementById('nav-container').innerHTML = navHTML('catalog');
+    document.getElementById('footer-container').innerHTML = footerHTML();
+    initSharedUI();
     showError();
     return;
   }
+
+  const activeNav = product.catKey === 'pokemon-cards' ? 'pokemon-cards' : 'catalog';
+  document.getElementById('nav-container').innerHTML = navHTML(activeNav);
+  document.getElementById('footer-container').innerHTML = footerHTML();
+  initSharedUI();
 
   renderProduct(product);
   renderTabs(product);
   renderRelated(product);
 });
+
+function initSharedUI() {
+  initTheme();
+  updateCartBadge();
+  updateFavBadge();
+  updateAuthUI();
+  initScrollAnim();
+  setTimeout(hideLoader, 350);
+
+  ['nav-search-input', 'mobile-search-input'].forEach(inputId => {
+    const searchInput = document.getElementById(inputId);
+    if (searchInput) {
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && searchInput.value.trim()) {
+          window.location.href = `catalog.html?q=${encodeURIComponent(searchInput.value.trim())}`;
+        }
+      });
+    }
+  });
+}
 
 function showError() {
   document.getElementById('product-detail').style.display = 'none';
@@ -55,18 +64,21 @@ function renderProduct(p) {
   document.getElementById('breadcrumb-name').textContent = p.name;
 
   // ---- Gallery ----
+  const images = (p.images && p.images.length) ? p.images : [fallbackImg(p.name)];
   const mainImg = document.getElementById('main-img');
-  mainImg.src = p.images[0];
+  mainImg.src = images[0];
   mainImg.alt = p.name;
   mainImg.onerror = () => {
-    mainImg.src = `https://placehold.co/600x600/1a1a1a/c9a84c?text=${encodeURIComponent(p.name)}`;
+    mainImg.onerror = null;
+    mainImg.src = fallbackImg(p.name);
   };
 
   const thumbsContainer = document.getElementById('gallery-thumbs');
-  p.images.forEach((src, i) => {
+  thumbsContainer.innerHTML = '';
+  images.forEach((src, i) => {
     const thumb = document.createElement('div');
     thumb.className = 'gallery-thumb' + (i === 0 ? ' active' : '');
-    thumb.innerHTML = `<img src="${src}" alt="${p.name} фото ${i + 1}" onerror="this.src='https://placehold.co/72x72/1a1a1a/c9a84c?text=IMG'">`;
+    thumb.innerHTML = `<img src="${src}" alt="${p.name} фото ${i + 1}" onerror="this.onerror=null;this.src=fallbackImg('IMG')">`;
     thumb.addEventListener('click', () => {
       mainImg.src = src;
       thumbsContainer.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
@@ -76,7 +88,7 @@ function renderProduct(p) {
   });
 
   // ---- Info Panel ----
-  const finalPrice = p.discount ? p.price * (1 - p.discount / 100) : p.price;
+  const finalPrice = p.discount ? Math.round(p.price * (1 - p.discount / 100)) : p.price;
   const isFaved = isFav(p.id);
 
   const badges = [];
@@ -93,12 +105,19 @@ function renderProduct(p) {
   else if (p.stock < 5) stockHTML = `<span class="low-stock">⚠️ Залишилось лише ${p.stock} шт.</span>`;
   else stockHTML = `<span class="in-stock">✓ В наявності (${p.stock} шт.)</span>`;
 
+  const tcgBlock = p.tcgMeta ? `
+    <div class="spec-row"><span class="spec-label">Тип / Стихія</span><span class="spec-value">${p.tcgMeta.typeLabel}</span></div>
+    <div class="spec-row"><span class="spec-label">Рідкісність</span><span class="spec-value">${p.tcgMeta.rarity}</span></div>
+    <div class="spec-row"><span class="spec-label">Номер картки</span><span class="spec-value">${p.tcgMeta.cardNumber}</span></div>
+    <div class="spec-row"><span class="spec-label">Стан картки</span><span class="spec-value" style="color:var(--green);">${p.tcgMeta.condition}</span></div>
+  ` : '';
+
   const infoHTML = `
     ${badges.length ? `<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;">${badges.join('')}</div>` : ''}
     <div class="product-detail-cat">${p.category}</div>
     <h1 class="product-detail-name">${p.name}</h1>
     <div class="product-detail-rating">
-      <div class="stars" style="font-size:1.1rem;">${starsHTML(p.rating)}</div>
+      <div class="stars" style="font-size:1.1rem;">${starsHTML(p.rating || 0)}</div>
       <span style="font-size:0.9rem; color:var(--gold);">${p.rating > 0 ? p.rating.toFixed(1) : '—'}</span>
       <span class="rating-count">${p.reviews > 0 ? `(${p.reviews} відгуків)` : 'Немає відгуків'}</span>
     </div>
@@ -113,17 +132,16 @@ function renderProduct(p) {
 
     <div style="margin-bottom:20px; font-size:0.88rem;">${stockHTML}</div>
 
-    <!-- Specs mini table -->
     <div class="product-specs" style="margin-bottom:24px;">
-      ${Object.entries(p.specs).map(([k, v]) => `
+      ${Object.entries(p.specs || {}).filter(([,v]) => v).map(([k, v]) => `
         <div class="spec-row">
           <span class="spec-label">${specLabel(k)}</span>
           <span class="spec-value">${v}</span>
         </div>
       `).join('')}
+      ${tcgBlock}
     </div>
 
-    <!-- Quantity + Actions -->
     ${!p.isSoon && p.stock > 0 ? `
     <div style="margin-bottom:20px;">
       <div style="font-size:0.85rem; color:var(--text2); margin-bottom:8px;">Кількість:</div>
@@ -159,21 +177,18 @@ function renderProduct(p) {
     </div>
 
     <div style="margin-top:24px; padding:16px; background:var(--bg3); border-radius:var(--radius); font-size:0.82rem; color:var(--text2); line-height:1.8;">
-      🚚 Доставка по всій Україні<br>
-      🔒 Безпечна оплата<br>
+      🚚 Доставка по всій Україні (безкоштовно від 2 000 ₴)<br>
+      🔒 Безпечна оплата та гарантія автентичності<br>
       ↩️ Повернення протягом 14 днів
     </div>
   `;
 
   document.getElementById('product-info').innerHTML = infoHTML;
-
-  // Store max stock for qty
   window._productStock = p.stock;
-  window._currentQty = 1;
 }
 
 function specLabel(key) {
-  const map = { height: 'Висота', material: 'Матеріал', brand: 'Бренд', collection: 'Колекція', year: 'Рік', edition: 'Видання' };
+  const map = { height: 'Розмір / Висота', material: 'Матеріал', brand: 'Виробник', collection: 'Колекція / Сет', year: 'Рік випуску', edition: 'Видання' };
   return map[key] || key;
 }
 
@@ -192,7 +207,7 @@ function handleAddToCart(id) {
 
 function handleBuyNow(id) {
   addToCart(id, currentQty);
-  setTimeout(() => { window.location.href = 'cart.html'; }, 400);
+  setTimeout(() => { window.location.href = 'cart.html'; }, 350);
 }
 
 function handleToggleFav(id) {
@@ -211,10 +226,9 @@ function renderTabs(p) {
   const tabsSection = document.getElementById('tabs-section');
   tabsSection.style.display = 'block';
 
-  // Description tab
   document.getElementById('tab-description').innerHTML = `
     <div style="color:var(--text2); line-height:1.9; font-size:0.95rem; max-width:800px;">
-      ${p.description}
+      ${p.description || 'Опис відсутній'}
     </div>
     ${p.tags && p.tags.length ? `
       <div style="margin-top:24px; display:flex; flex-wrap:wrap; gap:8px;">
@@ -223,10 +237,9 @@ function renderTabs(p) {
     ` : ''}
   `;
 
-  // Specs tab
   document.getElementById('tab-specs').innerHTML = `
-    <div class="product-specs" style="max-width:500px;">
-      ${Object.entries(p.specs).map(([k, v]) => `
+    <div class="product-specs" style="max-width:540px;">
+      ${Object.entries(p.specs || {}).filter(([,v]) => v).map(([k, v]) => `
         <div class="spec-row">
           <span class="spec-label">${specLabel(k)}</span>
           <span class="spec-value">${v}</span>
@@ -235,60 +248,99 @@ function renderTabs(p) {
     </div>
   `;
 
-  // Reviews tab
-  const mockReviews = [
-    { name: 'Олексій К.', rating: 5, date: '15 листопада 2026', text: 'Чудова якість! Упаковка ідеальна, фігурка виглядає ще краще ніж на фото. Дуже задоволений покупкою, рекомендую всім колекціонерам.' },
-    { name: 'Марина С.', rating: 5, date: '3 жовтня 2026', text: 'Замовляла як подарунок чоловіку. Він у захваті! Доставка швидка, все акуратно запаковано. Магазин надійний — вже вдруге тут купую.' },
-    { name: 'Дмитро Л.', rating: 4, date: '22 вересня 2026', text: 'Гарна фігурка, відповідає опису. Трохи довго йшла посилка, але в цілому все добре. Якість на висоті.' },
-  ].slice(0, Math.min(3, p.reviews > 0 ? 3 : 0));
+  renderReviewsTab(p);
 
-  if (mockReviews.length > 0 && p.reviews > 0) {
-    document.getElementById('tab-reviews').innerHTML = `
-      <div style="margin-bottom:20px; display:flex; align-items:center; gap:16px;">
-        <div style="font-family:var(--font); font-size:3rem; color:var(--gold);">${p.rating.toFixed(1)}</div>
-        <div>
-          <div class="stars" style="font-size:1.3rem;">${starsHTML(p.rating)}</div>
-          <div style="font-size:0.85rem; color:var(--text2);">На основі ${p.reviews} відгуків</div>
-        </div>
-      </div>
-      ${mockReviews.map(r => `
-        <div class="review-card">
-          <div class="review-header">
-            <div>
-              <div class="reviewer-name">${r.name}</div>
-              <div class="stars" style="font-size:0.85rem; margin-top:4px;">${starsHTML(r.rating)}</div>
-            </div>
-            <div class="review-date">${r.date}</div>
-          </div>
-          <div class="review-text">${r.text}</div>
-        </div>
-      `).join('')}
-      ${p.reviews > 3 ? `<div style="text-align:center; color:var(--text2); font-size:0.85rem; margin-top:12px;">Показано 3 з ${p.reviews} відгуків</div>` : ''}
-    `;
-  } else {
-    document.getElementById('tab-reviews').innerHTML = `
-      <div class="empty-state" style="padding:40px 20px;">
-        <div class="empty-icon" style="font-size:2.5rem;">💬</div>
-        <div class="empty-title" style="font-size:1.1rem;">Ще немає відгуків</div>
-        <div class="empty-desc">Будьте першим, хто залишить відгук про цей товар!</div>
-      </div>
-    `;
-  }
-
-  // Tab switching
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.tab;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById(`tab-${target}`).classList.add('active');
     });
   });
 }
 
+function renderReviewsTab(p) {
+  const customReviews = getProductReviews(p.id);
+  const baseMock = p.reviews > 0 ? [
+    { name: 'Олексій К.', rating: 5, date: '15 листопада 2026', text: 'Чудова якість! Упаковка ідеальна, виглядає ще краще ніж на фото. Дуже задоволений покупкою, рекомендую всім колекціонерам.' },
+    { name: 'Марина С.', rating: 5, date: '3 жовтня 2026', text: 'Замовляла як подарунок. Доставка швидка, все акуратно запаковано. Магазин надійний — вже вдруге тут купую.' },
+    { name: 'Дмитро Л.', rating: 4, date: '22 вересня 2026', text: 'Гарний товар, повністю відповідає опису. Якість на висоті.' },
+  ] : [];
+  const allReviews = [...customReviews, ...baseMock];
+  const user = getCurrentUser();
+  const defaultName = user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() : '';
+
+  document.getElementById('tab-reviews').innerHTML = `
+    <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:32px;align-items:start;" class="reviews-layout">
+      <div>
+        <div style="margin-bottom:20px; display:flex; align-items:center; gap:16px;">
+          <div style="font-family:var(--font); font-size:3rem; color:var(--gold);">${p.rating > 0 ? p.rating.toFixed(1) : '5.0'}</div>
+          <div>
+            <div class="stars" style="font-size:1.3rem;">${starsHTML(p.rating || 5)}</div>
+            <div style="font-size:0.85rem; color:var(--text2);">Відгуків: ${(p.reviews || 0) + customReviews.length}</div>
+          </div>
+        </div>
+        ${allReviews.length === 0 ? `
+          <div class="empty-state" style="padding:32px 20px;">
+            <div class="empty-icon" style="font-size:2.5rem;">💬</div>
+            <div class="empty-title" style="font-size:1.1rem;">Ще немає відгуків</div>
+            <div class="empty-desc">Будьте першим, хто залишить відгук про цей товар!</div>
+          </div>
+        ` : allReviews.map(r => `
+          <div class="review-card">
+            <div class="review-header">
+              <div>
+                <div class="reviewer-name">${r.name}</div>
+                <div class="stars" style="font-size:0.85rem; margin-top:4px;">${starsHTML(r.rating)}</div>
+              </div>
+              <div class="review-date">${r.date}</div>
+            </div>
+            <div class="review-text">${r.text}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <form id="review-form" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;">
+        <h3 style="font-family:var(--font);font-size:1.3rem;margin-bottom:16px;">Залишити відгук</h3>
+        <div class="form-group">
+          <label class="form-label" for="rev-name">Ваше ім'я</label>
+          <input type="text" id="rev-name" class="form-control" value="${defaultName}" placeholder="Олександр" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="rev-rating">Оцінка</label>
+          <select id="rev-rating" class="form-control form-select">
+            <option value="5">★★★★★ — Відмінно (5)</option>
+            <option value="4">★★★★☆ — Добре (4)</option>
+            <option value="3">★★★☆☆ — Нормально (3)</option>
+            <option value="2">★★☆☆☆ — Погано (2)</option>
+            <option value="1">★☆☆☆☆ — Жахливо (1)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="rev-text">Коментар</label>
+          <textarea id="rev-text" class="form-control" rows="4" placeholder="Поділіться враженнями про якість та упаковку..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold btn-full">Надіслати відгук</button>
+      </form>
+    </div>
+  `;
+
+  document.getElementById('review-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('rev-name').value.trim();
+    const rating = parseInt(document.getElementById('rev-rating').value, 10) || 5;
+    const text = document.getElementById('rev-text').value.trim();
+    if (!name || !text) { toast('Заповніть ім\'я та текст відгуку', 'error'); return; }
+    addProductReview(p.id, { name, rating, text });
+    toast('Дякуємо за ваш відгук! ⭐', 'success');
+    renderReviewsTab(p);
+  });
+}
+
 function renderRelated(p) {
-  const related = PRODUCTS.filter(x => x.catKey === p.catKey && x.id !== p.id).slice(0, 4);
+  const related = getAllProducts().filter(x => x.catKey === p.catKey && x.id !== p.id).slice(0, 4);
   if (related.length === 0) return;
 
   const relatedSection = document.getElementById('related-section');
@@ -296,16 +348,5 @@ function renderRelated(p) {
 
   const grid = document.getElementById('related-grid');
   grid.innerHTML = related.map((r, i) => productCardHTML(r, i)).join('');
-
-  // Make cards clickable
-  grid.querySelectorAll('.product-card').forEach(card => {
-    card.addEventListener('click', (e) => {
-      if (!e.target.closest('button')) {
-        window.location.href = `product.html?id=${card.dataset.id}`;
-      }
-    });
-    card.style.cursor = 'pointer';
-  });
-
   initScrollAnim();
 }

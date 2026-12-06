@@ -240,6 +240,8 @@ h3 { font-size: clamp(1.1rem, 2vw, 1.6rem); }
 /* Mobile Menu Toggle */
 .hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; }
 .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all var(--transition); }
+.mobile-menu { display: none; }
+.nav-links a { white-space: nowrap; }
 
 /* ---- Hero Banner ---- */
 .hero {
@@ -864,9 +866,34 @@ input[type="range"]::-webkit-slider-thumb {
 .modal-close:hover { color: var(--red); }
 
 /* ---- Responsive ---- */
+@media (max-width: 1200px) {
+  .nav { gap: 14px; }
+  .nav-links a { padding: 7px 10px; font-size: 0.84rem; }
+  .nav-search { max-width: 220px; }
+}
+
 @media (max-width: 1100px) {
   .catalog-layout { grid-template-columns: 240px 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 1024px) {
+  .nav-links { display: none; }
+  .nav-search { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 20px;
+    z-index: 999;
+    box-shadow: var(--shadow);
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu .nav-links { display: flex; flex-direction: column; gap: 4px; }
+  .mobile-menu .nav-search { display: flex; max-width: 100%; margin-top: 16px; }
 }
 
 @media (max-width: 900px) {
@@ -874,6 +901,7 @@ input[type="range"]::-webkit-slider-thumb {
   .filters { position: static; display: none; }
   .filters.mobile-open { display: block; }
   .product-detail { grid-template-columns: 1fr; }
+  .reviews-layout { grid-template-columns: 1fr !important; }
   .gallery { position: static; }
   .cart-layout { grid-template-columns: 1fr; }
   .cart-summary { position: static; }
@@ -888,21 +916,6 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 @media (max-width: 640px) {
-  .nav-links { display: none; }
-  .nav-search { display: none; }
-  .hamburger { display: flex; }
-  .mobile-menu {
-    display: none;
-    position: fixed;
-    top: 70px; left: 0; right: 0;
-    background: var(--bg2);
-    border-bottom: 1px solid var(--border);
-    padding: 20px;
-    z-index: 999;
-  }
-  .mobile-menu.open { display: block; }
-  .mobile-menu .nav-links { display: flex; flex-direction: column; gap: 4px; }
-  .mobile-menu .nav-search { display: flex; max-width: 100%; margin-top: 16px; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
   .hero-actions { flex-direction: column; }

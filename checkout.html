@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Оформлення замовлення — COLLECTOR'S HUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .checkout-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .checkout-section h3 {
+      font-family: var(--font);
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+      color: var(--gold);
+    }
+    .checkout-mini-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .checkout-mini-item:last-child { border-bottom: none; }
+    .checkout-mini-item img {
+      width: 48px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: var(--bg3);
+    }
+  </style>
+</head>
+<body>
+  <div id="nav-container"></div>
+
+  <main class="section-sm">
+    <div class="container">
+      <nav style="margin-bottom: 24px; font-size: 0.85rem; color: var(--text2);">
+        <a href="index.html">Головна</a>
+        <span style="margin: 0 8px;">›</span>
+        <a href="cart.html">Кошик</a>
+        <span style="margin: 0 8px;">›</span>
+        <span style="color: var(--gold);">Оформлення замовлення</span>
+      </nav>
+
+      <h1 style="font-family:var(--font);font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:24px;">Оформлення замовлення</h1>
+
+      <div id="guest-notice" class="hidden" style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);border-radius:var(--radius);padding:14px 18px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <span style="font-size:0.9rem;">💡 Увійдіть до акаунту, щоб замовлення збереглося в історії особистого кабінету.</span>
+        <a href="login.html" id="checkout-login-link" class="btn btn-outline btn-sm">Увійти</a>
+      </div>
+
+      <div class="cart-layout">
+        <form id="checkout-form" novalidate>
+          <div class="checkout-section">
+            <h3>1. Контактні дані</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="co-firstName">Ім'я *</label>
+                <input type="text" id="co-firstName" class="form-control" placeholder="Іван" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="co-lastName">Прізвище *</label>
+                <input type="text" id="co-lastName" class="form-control" placeholder="Колектор" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="co-phone">Телефон *</label>
+                <input type="tel" id="co-phone" class="form-control" placeholder="+380 (50) 123-45-67" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="co-email">Email *</label>
+                <input type="email" id="co-email" class="form-control" placeholder="your@email.com" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-section">
+            <h3>2. Доставка</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="co-city">Місто *</label>
+                <input type="text" id="co-city" class="form-control" placeholder="Київ" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="co-address">Адреса або номер відділення *</label>
+                <input type="text" id="co-address" class="form-control" placeholder="Відділення НП №15 або вул. Хрещатик, 1" required>
+              </div>
+            </div>
+
+            <div class="form-label" style="margin-top:8px;">Спосіб доставки</div>
+            <div class="radio-cards" id="delivery-options">
+              <label class="radio-card selected">
+                <input type="radio" name="delivery" value="Нова Пошта" data-cost="150" checked>
+                <span class="radio-dot"></span>
+                <div class="radio-info">
+                  <div class="radio-name">Нова Пошта (відділення / поштомат)</div>
+                  <div class="radio-desc">1–3 робочі дні · Безкоштовно від 2 000 ₴</div>
+                </div>
+                <span class="radio-price" id="np-price">150 ₴</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="delivery" value="Укрпошта Експрес" data-cost="90">
+                <span class="radio-dot"></span>
+                <div class="radio-info">
+                  <div class="radio-name">Укрпошта Експрес</div>
+                  <div class="radio-desc">3–5 робочих днів · Безкоштовно від 2 000 ₴</div>
+                </div>
+                <span class="radio-price" id="up-price">90 ₴</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="delivery" value="Самовивіз (Київ)" data-cost="0">
+                <span class="radio-dot"></span>
+                <div class="radio-info">
+                  <div class="radio-name">Самовивіз із шоуруму COLLECTOR'S HUB (Київ)</div>
+                  <div class="radio-desc">вул. Велика Васильківська, 45 · Сьогодні або завтра</div>
+                </div>
+                <span class="radio-price" style="color:var(--green);">Безкоштовно</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkout-section">
+            <h3>3. Спосіб оплати</h3>
+            <div class="radio-cards" id="payment-options">
+              <label class="radio-card selected">
+                <input type="radio" name="payment" value="Карткою онлайн (Visa / Mastercard)" checked>
+                <span class="radio-dot"></span>
+                <div class="radio-info">
+                  <div class="radio-name">Карткою онлайн (Visa / Mastercard)</div>
+                  <div class="radio-desc">Миттєва оплата без комісії</div>
+                </div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="payment" value="Apple Pay / Google Pay / LiqPay">
+                <span class="radio-dot"></span>
+                <div class="radio-info">
+                  <div class="radio-name">Apple Pay / Google Pay / LiqPay</div>
+                  <div class="radio-desc">Швидка оплата в один клік</div>
+                </div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="payment" value="Оплата при отриманні (Накладений платіж)">
+                <span class="radio-dot"></span>
+                <div class="radio-info">
+                  <div class="radio-name">Оплата при отриманні (Накладений платіж)</div>
+                  <div class="radio-desc">Готівкою або карткою у відділенні</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkout-section">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="co-comment">Коментар до замовлення (необов'язково)</label>
+              <textarea id="co-comment" class="form-control" rows="2" placeholder="Побажання щодо пакування або часу доставки..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-lg btn-full">Підтвердити та оформити замовлення →</button>
+        </form>
+
+        <aside class="cart-summary" id="checkout-summary"></aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

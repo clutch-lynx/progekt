@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Картки Pokémon (TCG Vault) — COLLECTOR'S HUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .tcg-hero {
+      padding: 64px 0 48px;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 30%, rgba(250, 204, 21, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 60% at 15% 70%, rgba(124, 58, 237, 0.14) 0%, transparent 65%),
+        var(--bg2);
+      border-bottom: 1px solid var(--border);
+    }
+    .tcg-hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .tcg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      background: rgba(250, 204, 21, 0.1);
+      color: var(--gold2);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .tcg-guarantees {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .tcg-guarantee-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      font-size: 0.82rem;
+    }
+    .tcg-guarantee-item strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    .tcg-showcase-stack {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      perspective: 900px;
+    }
+    .tcg-mini-card {
+      width: 155px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(201,168,76,0.5);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+    .tcg-mini-card:nth-child(1) { transform: rotate(-6deg) translateY(10px); }
+    .tcg-mini-card:nth-child(2) { transform: translateY(-8px) scale(1.06); z-index: 2; }
+    .tcg-mini-card:nth-child(3) { transform: rotate(6deg) translateY(10px); }
+    .tcg-mini-card:hover { transform: translateY(-14px) scale(1.1) rotate(0deg); box-shadow: var(--shadow-gold); z-index: 5; }
+
+    .tcg-filter-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tcg-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .tcg-pill {
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg3);
+      color: var(--text2);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all var(--transition);
+    }
+    .tcg-pill:hover, .tcg-pill.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,168,76,0.12);
+    }
+    .tcg-controls-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .tcg-card-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .tcg-meta-tag {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text2);
+    }
+    .product-card.holo-card:hover {
+      border-color: var(--gold2);
+      box-shadow: 0 14px 36px rgba(201,168,76,0.28);
+    }
+    @media (max-width: 900px) {
+      .tcg-hero-grid { grid-template-columns: 1fr; }
+      .tcg-guarantees { grid-template-columns: 1fr; }
+      .tcg-showcase-stack { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="nav-container"></div>
+
+  <section class="tcg-hero">
+    <div class="container">
+      <div class="tcg-hero-grid">
+        <div>
+          <div class="tcg-badge">🃏 Pokémon TCG Vault · Оригінальні картки</div>
+          <h1>Колекційні картки <span class="text-gold">Pokémon</span></h1>
+          <p class="text-muted" style="max-width:560px;margin-top:12px;">
+            Окремий розділ для колекціонерів Pokémon TCG: рідкісні Alt Art, Secret Rare, японські та англійські видання, промо-картки Van Gogh та запечатані дисплеї бустерів.
+          </p>
+          <div class="tcg-guarantees">
+            <div class="tcg-guarantee-item">
+              <strong>🛡️ 100% Оригінал</strong>
+              Перевірка автентичності, текстури та шрифту кожної картки
+            </div>
+            <div class="tcg-guarantee-item">
+              <strong>📦 Захисне пакування</strong>
+              Кожна сингл-картка у Ultra Pro Sleeve + жорсткий Toploader
+            </div>
+            <div class="tcg-guarantee-item">
+              <strong>🏷️ Промокод POKEMON15</strong>
+              Знижка 15% на всі картки Pokémon у кошику
+            </div>
+          </div>
+        </div>
+        <div class="tcg-showcase-stack" id="tcg-hero-cards"></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="section-sm">
+    <div class="container">
+      <div class="tcg-filter-bar">
+        <div class="tcg-controls-row">
+          <input type="text" id="tcg-search" class="form-control" style="flex:1;min-width:220px;" placeholder="🔍 Пошук картки (Charizard, Pikachu, Umbreon, Evolving Skies...)">
+          <select id="tcg-rarity" class="sort-select">
+            <option value="all">Уся рідкісність</option>
+            <option value="Alt Art">Alt Art</option>
+            <option value="Secret Rare">Secret Rare</option>
+            <option value="Ultra Rare">Ultra Rare</option>
+            <option value="Promo">Promo</option>
+            <option value="Booster Box">Booster Box (Sealed)</option>
+          </select>
+          <select id="tcg-sort" class="sort-select">
+            <option value="popular">За популярністю</option>
+            <option value="price-asc">Ціна ↑</option>
+            <option value="price-desc">Ціна ↓</option>
+            <option value="rating">За рейтингом</option>
+          </select>
+        </div>
+
+        <div class="tcg-pills" id="tcg-type-pills">
+          <span style="font-size:0.78rem;color:var(--text2);font-weight:600;margin-right:4px;">СТИХІЯ / ТИП:</span>
+          <button type="button" class="tcg-pill active" data-type="all">Усі</button>
+          <button type="button" class="tcg-pill" data-type="fire">🔥 Fire</button>
+          <button type="button" class="tcg-pill" data-type="electric">⚡ Electric</button>
+          <button type="button" class="tcg-pill" data-type="dark">🌙 Dark</button>
+          <button type="button" class="tcg-pill" data-type="psychic">🔮 Psychic</button>
+          <button type="button" class="tcg-pill" data-type="dragon">🐉 Dragon</button>
+          <button type="button" class="tcg-pill" data-type="colorless">⭐ Colorless</button>
+          <button type="button" class="tcg-pill" data-type="box">📦 Sealed Box</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+        <div class="catalog-results" id="tcg-count">Завантаження...</div>
+        <a href="catalog.html" class="btn btn-dark btn-sm">← До загального каталогу</a>
+      </div>
+
+      <div class="products-grid" id="tcg-grid"></div>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/pokemon-cards.js"></script>
+</body>
+</html>

@@ -29,14 +29,19 @@
   function renderCategories() {
     const grid = document.getElementById('categories-grid');
     if (!grid) return;
-    grid.innerHTML = CATEGORIES.map(cat => `
-      <a href="${cat.key === 'all' ? 'catalog.html' : 'catalog.html?cat=' + cat.key}"
-         class="category-card anim"
-         data-cat="${cat.key}">
-        <span class="category-icon">${cat.icon}</span>
-        <span class="category-label">${cat.label}</span>
-      </a>
-    `).join('');
+    grid.innerHTML = CATEGORIES.map(cat => {
+      const href = cat.key === 'all'
+        ? 'catalog.html'
+        : cat.key === 'pokemon-cards'
+          ? 'pokemon-cards.html'
+          : 'catalog.html?cat=' + cat.key;
+      return `
+        <a href="${href}" class="category-card anim" data-cat="${cat.key}">
+          <span class="category-icon">${cat.icon}</span>
+          <span class="category-label">${cat.label}</span>
+        </a>
+      `;
+    }).join('');
   }
 
   // ---- Render Products into a Grid ----
@@ -49,44 +54,32 @@
       return;
     }
     grid.innerHTML = list.map((p, i) => productCardHTML(p, i)).join('');
-    // Re-attach fav active states
-    list.forEach(p => {
-      const isFaved = isFav(p.id);
-      document.querySelectorAll(`[data-fav="${p.id}"]`).forEach(btn => {
-        btn.classList.toggle('active', isFaved);
-        const svg = btn.querySelector('svg path');
-        if (svg) svg.setAttribute('fill', isFaved ? '#e74c3c' : 'none');
-      });
-    });
   }
 
   // ---- Featured Products (8 products, diverse categories) ----
-  function getFeaturedProducts() {
-    const catKeys = ['funko', 'anime', 'marvel', 'dc', 'lego', 'gaming', 'films', 'statues'];
+  function getFeaturedProducts(all) {
+    const catKeys = ['funko', 'anime', 'pokemon-cards', 'marvel', 'dc', 'lego', 'gaming', 'statues'];
     const featured = [];
     catKeys.forEach(key => {
-      const catProducts = PRODUCTS.filter(p => p.catKey === key && p.stock > 0);
+      const catProducts = all.filter(p => p.catKey === key && p.stock > 0);
       if (catProducts.length) {
-        const best = catProducts.sort((a, b) => b.rating - a.rating)[0];
+        const best = catProducts.sort((a, b) => (b.rating || 0) - (a.rating || 0))[0];
         featured.push(best);
       }
     });
-    // Fill up to 8 from remaining popular products
     if (featured.length < 8) {
-      PRODUCTS.filter(p => !featured.find(f => f.id === p.id) && p.stock > 0)
-        .sort((a, b) => b.rating - a.rating)
+      all.filter(p => !featured.find(f => f.id === p.id) && p.stock > 0)
+        .sort((a, b) => (b.rating || 0) - (a.rating || 0))
         .slice(0, 8 - featured.length)
         .forEach(p => featured.push(p));
     }
     return featured.slice(0, 8);
   }
 
-  // ---- "You May Also Like" (random mix from multiple categories) ----
-  function getAlsoLike() {
-    const pool = PRODUCTS.filter(p => p.stock > 0 && p.rating >= 4.5);
-    // Shuffle
-    const shuffled = pool.slice().sort(() => Math.random() - 0.5);
-    return shuffled.slice(0, 8);
+  // ---- "You May Also Like" ----
+  function getAlsoLike(all) {
+    const pool = all.filter(p => p.stock > 0 && (p.rating || 0) >= 4.5);
+    return pool.slice().sort(() => Math.random() - 0.5).slice(0, 8);
   }
 
   // ---- Countdown Timer (7 days from now) ----
@@ -97,48 +90,27 @@
 
   // ---- Init Page ----
   function init() {
+    const all = getAllProducts();
     createParticles();
     renderCategories();
 
-    // Featured
-    renderProducts('featured-grid', getFeaturedProducts());
+    renderProducts('featured-grid', getFeaturedProducts(all));
+    renderProducts('pokemon-grid', all.filter(p => p.catKey === 'pokemon-cards' && !p.isSoon), 4);
+    renderProducts('new-grid', all.filter(p => p.isNew && !p.isSoon), 8);
+    renderProducts('limited-grid', all.filter(p => p.isLimited && !p.isSoon), 8);
+    renderProducts('rare-grid', all.filter(p => p.isRare && !p.isSoon), 8);
+    renderProducts('sale-grid', all.filter(p => p.discount > 0 && !p.isSoon), 8);
+    renderProducts('soon-grid', all.filter(p => p.isSoon));
+    renderProducts('also-like-grid', getAlsoLike(all));
 
-    // New arrivals
-    const newProducts = PRODUCTS.filter(p => p.isNew && !p.isSoon);
-    renderProducts('new-grid', newProducts, 8);
-
-    // Limited editions
-    const limitedProducts = PRODUCTS.filter(p => p.isLimited && !p.isSoon);
-    renderProducts('limited-grid', limitedProducts, 8);
-
-    // Rare finds
-    const rareProducts = PRODUCTS.filter(p => p.isRare && !p.isSoon);
-    renderProducts('rare-grid', rareProducts, 8);
-
-    // Sale products
-    const saleProducts = PRODUCTS.filter(p => p.discount > 0 && !p.isSoon);
-    renderProducts('sale-grid', saleProducts, 8);
-
-    // Coming soon
-    const soonProducts = PRODUCTS.filter(p => p.isSoon);
-    renderProducts('soon-grid', soonProducts);
-
-    // Also like
-    renderProducts('also-like-grid', getAlsoLike());
-
-    // Countdown
     initCountdown();
-
-    // Re-run scroll animations for newly injected elements
     initScrollAnim();
+    initTheme();
   }
 
-  // Run after DOM ready (data.js DOMContentLoaded already fires initScrollAnim/initTheme/etc.
-  // We hook into DOMContentLoaded too; if it already fired, run immediately)
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
   }
-
 })();

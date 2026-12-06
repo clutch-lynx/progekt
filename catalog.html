@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог — COLLECTOR'S HUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .catalog-hero {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(201,168,76,0.06) 0%, transparent 100%);
+    }
+    .catalog-hero h1 {
+      font-family: var(--font);
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 8px;
+    }
+    .catalog-breadcrumbs {
+      font-size: 0.85rem;
+      color: var(--text2);
+      margin-bottom: 14px;
+    }
+    .catalog-breadcrumbs a:hover { color: var(--gold); }
+    .active-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .filter-chip button {
+      color: var(--gold);
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .mobile-filter-btn {
+      display: none;
+    }
+    @media (max-width: 900px) {
+      .mobile-filter-btn { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+  <div id="nav-container"></div>
+
+  <section class="catalog-hero">
+    <div class="container">
+      <div class="catalog-breadcrumbs">
+        <a href="index.html">Головна</a> <span style="margin:0 8px;">›</span> <span style="color:var(--gold);">Каталог товарів</span>
+      </div>
+      <h1 id="catalog-heading">Каталог колекційних товарів</h1>
+      <p class="text-muted" id="catalog-subheading">Фігурки, статуетки, LEGO та картки Pokémon з усього світу</p>
+    </div>
+  </section>
+
+  <main class="section-sm">
+    <div class="container">
+      <div class="catalog-layout">
+        <!-- Sidebar Filters -->
+        <aside class="filters" id="catalog-filters">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+            <strong style="font-family:var(--font);font-size:1.3rem;">Фільтри</strong>
+            <button type="button" class="btn btn-dark btn-sm" id="reset-filters-btn">Скинути</button>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">Пошук (назва, бренд, серія)</div>
+            <input type="text" id="filter-search" class="form-control" placeholder="Напр.: Spider-Man, Hot Toys...">
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">Категорії</div>
+            <div id="category-radios"></div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">Ціна (₴)</div>
+            <div class="price-range">
+              <div class="range-inputs">
+                <input type="number" id="price-min" min="0" placeholder="Від 0">
+                <span class="range-sep">—</span>
+                <input type="number" id="price-max" min="0" placeholder="До 35000">
+              </div>
+              <input type="range" id="price-slider" min="500" max="35000" step="100" value="35000">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">Особливості</div>
+            <label class="filter-check">
+              <input type="checkbox" id="chk-instock">
+              <span class="checkmark"></span>
+              <span>Тільки в наявності</span>
+            </label>
+            <label class="filter-check">
+              <input type="checkbox" id="chk-limited">
+              <span class="checkmark"></span>
+              <span>Лімітовані серії</span>
+            </label>
+            <label class="filter-check">
+              <input type="checkbox" id="chk-rare">
+              <span class="checkmark"></span>
+              <span>Рідкісні предмети</span>
+            </label>
+            <label class="filter-check">
+              <input type="checkbox" id="chk-sale">
+              <span class="checkmark"></span>
+              <span>Зі знижкою</span>
+            </label>
+            <label class="filter-check">
+              <input type="checkbox" id="chk-new">
+              <span class="checkmark"></span>
+              <span>Новинки</span>
+            </label>
+            <label class="filter-check">
+              <input type="checkbox" id="chk-soon">
+              <span class="checkmark"></span>
+              <span>Скоро в продажу</span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- Products Area -->
+        <div>
+          <div class="catalog-toolbar">
+            <button type="button" class="btn btn-outline btn-sm mobile-filter-btn" id="mobile-filter-toggle">⚙️ Фільтри</button>
+            <div class="catalog-results" id="results-count">Завантаження...</div>
+            <select class="sort-select" id="sort-select">
+              <option value="popular">За популярністю</option>
+              <option value="price-asc">Ціна: спочатку дешевші</option>
+              <option value="price-desc">Ціна: спочатку дорожчі</option>
+              <option value="newest">Спочатку новинки</option>
+              <option value="rating">За рейтингом</option>
+              <option value="name">За алфавітом (A–Z)</option>
+            </select>
+            <div class="view-toggle">
+              <button type="button" class="view-btn active" id="view-grid" title="Сітка">⊞</button>
+              <button type="button" class="view-btn" id="view-list" title="Список">☰</button>
+            </div>
+          </div>
+
+          <div class="active-chips" id="active-chips"></div>
+
+          <div class="products-grid" id="catalog-grid"></div>
+          <div class="pagination" id="catalog-pagination"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>
