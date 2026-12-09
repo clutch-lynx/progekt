@@ -3,52 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>COLLECTOR'S HUB — Преміальний магазин колекційних фігурок</title>
-  <meta name="description" content="Найбільший магазин колекційних іграшок та фігурок в Україні. Funko POP!, аніме, Marvel, DC, LEGO та рідкісні видання." />
+  <title>COLLECTOR'S HUB — Преміальний магазин колекційних фігурок та карток</title>
+  <meta name="description" content="Найбільший магазин колекційних іграшок, фігурок та карток Pokémon в Україні. Funko POP!, аніме, Marvel, DC, LEGO та рідкісні видання." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <style>
     /* ===== HERO ===== */
     .hero {
       position: relative;
-      min-height: 100vh;
+      min-height: calc(100vh - 70px);
       display: flex;
       align-items: center;
       overflow: hidden;
-      padding-top: 80px;
+      padding: 56px 0 64px;
     }
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #0d0d0d 0%, #1a0a2e 35%, #0d1a2e 65%, #0d0d0d 100%);
+      background:
+        radial-gradient(ellipse 60% 55% at 75% 45%, rgba(212,175,55,0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 55% at 15% 75%, rgba(124,58,237,0.12) 0%, transparent 65%),
+        linear-gradient(135deg, #07070a 0%, #100d17 50%, #080a0f 100%);
       z-index: 0;
     }
     [data-theme="light"] .hero-bg {
-      background: linear-gradient(135deg, #f8f6f2 0%, #efe6d5 45%, #e8e2f4 100%);
-    }
-    [data-theme="light"] .hero-stat {
-      background: rgba(255,255,255,0.75);
-    }
-    .hero-bg::before {
-      content: '';
-      position: absolute;
-      inset: 0;
       background:
-        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 60% at 20% 60%, rgba(109,40,217,0.15) 0%, transparent 65%);
-      animation: heroGlow 8s ease-in-out infinite alternate;
-    }
-    @keyframes heroGlow {
-      0%   { opacity: 0.7; transform: scale(1); }
-      100% { opacity: 1;   transform: scale(1.08); }
+        radial-gradient(ellipse 60% 55% at 75% 45%, rgba(212,175,55,0.18) 0%, transparent 65%),
+        linear-gradient(135deg, #faf7f0 0%, #f1eadc 55%, #ebe6f4 100%);
     }
     .hero-particles {
       position: absolute;
       inset: 0;
       overflow: hidden;
       z-index: 1;
+      pointer-events: none;
     }
     .hero-particles span {
       position: absolute;
@@ -57,143 +47,243 @@
       border-radius: 50%;
       background: var(--gold);
       opacity: 0;
-      animation: particle 6s infinite;
+      animation: particle 7s infinite;
     }
     @keyframes particle {
       0%   { opacity: 0; transform: translateY(0) scale(0); }
-      20%  { opacity: 1; }
-      100% { opacity: 0; transform: translateY(-120px) scale(1.5); }
+      20%  { opacity: 0.9; }
+      100% { opacity: 0; transform: translateY(-130px) scale(1.4); }
     }
     .hero-content {
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
       align-items: center;
       width: 100%;
-      max-width: 1300px;
+      max-width: 1360px;
       margin: 0 auto;
       padding: 0 24px;
     }
-    .hero-text {}
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--gold);
-      background: rgba(201,168,76,0.08);
-      border: 1px solid rgba(201,168,76,0.25);
+      background: rgba(212,175,55,0.08);
+      border: 1px solid rgba(212,175,55,0.28);
       border-radius: 100px;
-      padding: 6px 16px;
-      margin-bottom: 24px;
+      padding: 7px 16px;
+      margin-bottom: 22px;
     }
     .hero-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-size: clamp(2.8rem, 5.2vw, 4.9rem);
       font-weight: 700;
-      line-height: 1.08;
-      margin-bottom: 24px;
+      line-height: 1.05;
+      margin-bottom: 20px;
       color: var(--text);
+      letter-spacing: -0.01em;
     }
-    .hero-title .gold { color: var(--gold); }
+    .hero-title .gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
     .hero-subtitle {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--text2);
       line-height: 1.7;
-      margin-bottom: 36px;
-      max-width: 480px;
+      margin-bottom: 32px;
+      max-width: 510px;
     }
     .hero-buttons {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 48px;
+      margin-bottom: 40px;
     }
     .hero-stats {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
     }
     .hero-stat {
       background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(201,168,76,0.15);
-      border-radius: 16px;
-      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px;
       text-align: center;
       transition: all 0.3s;
     }
+    [data-theme="light"] .hero-stat {
+      background: rgba(255,255,255,0.75);
+    }
     .hero-stat:hover {
-      border-color: rgba(201,168,76,0.4);
-      background: rgba(201,168,76,0.05);
+      border-color: rgba(212,175,55,0.45);
       transform: translateY(-2px);
     }
     .hero-stat-value {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
+      font-size: 1.8rem;
       font-weight: 700;
       color: var(--gold);
+      line-height: 1.1;
     }
-    .hero-stat-label { font-size: 0.8rem; color: var(--text2); margin-top: 4px; }
+    .hero-stat-label { font-size: 0.74rem; color: var(--text2); margin-top: 4px; }
 
-    /* Hero Visual */
+    /* Hero Visual Stage */
     .hero-visual {
       position: relative;
       display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .hero-ring {
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid rgba(201,168,76,0.15);
-      animation: ringPulse 4s ease-in-out infinite;
-    }
-    .hero-ring:nth-child(1) { width: 300px; height: 300px; animation-delay: 0s; }
-    .hero-ring:nth-child(2) { width: 420px; height: 420px; animation-delay: 0.6s; border-style: dashed; }
-    .hero-ring:nth-child(3) { width: 540px; height: 540px; animation-delay: 1.2s; }
-    @keyframes ringPulse {
-      0%, 100% { opacity: 0.3; transform: scale(1); }
-      50%       { opacity: 0.8; transform: scale(1.03); }
-    }
-    .hero-center-card {
-      position: relative;
-      width: 280px;
-      height: 360px;
-      background: linear-gradient(145deg, rgba(201,168,76,0.08), rgba(109,40,217,0.08));
-      border: 1px solid rgba(201,168,76,0.3);
-      border-radius: 24px;
-      display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 32px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 32px 80px rgba(0,0,0,0.5), inset 0 0 60px rgba(201,168,76,0.03);
+      gap: 16px;
     }
-    .hero-center-icon {
-      font-size: 5rem;
-      margin-bottom: 16px;
-      filter: drop-shadow(0 0 20px rgba(201,168,76,0.5));
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 4/4.3;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(212,175,55,0.35);
+      background: radial-gradient(circle at 50% 35%, rgba(212,175,55,0.16), #0d0d12 75%);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.65), 0 0 40px rgba(212,175,55,0.12);
     }
-    .hero-center-title {
+    .hero-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.35s ease, transform 0.6s ease;
+    }
+    .hero-stage:hover img {
+      transform: scale(1.04);
+    }
+    .hero-stage-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8,8,11,0.15) 0%, rgba(8,8,11,0.05) 45%, rgba(8,8,11,0.92) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+    }
+    .hero-stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hero-stage-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(10,10,14,0.72);
+      border: 1px solid rgba(212,175,55,0.4);
+      backdrop-filter: blur(10px);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold2);
+    }
+    .hero-stage-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .hero-stage-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .hero-stage-sub {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+    .hero-stage-price {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.5rem;
-      color: var(--gold);
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-weight: 700;
+      color: var(--gold2);
+      white-space: nowrap;
     }
-    .hero-center-sub { font-size: 0.85rem; color: var(--text2); }
+    .hero-thumbs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-thumb-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 6px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+    .hero-thumb-btn img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .hero-thumb-btn.active, .hero-thumb-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(212,175,55,0.1);
+    }
+
+    /* ===== TRUST STRIP ===== */
+    .trust-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+      padding: 22px 0;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .trust-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(212,175,55,0.1);
+      border: 1px solid rgba(212,175,55,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .trust-title { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .trust-sub { font-size: 0.76rem; color: var(--text2); }
 
     /* ===== SECTION HEADERS ===== */
     .section-header {
       text-align: center;
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
     .section-eyebrow {
       display: inline-block;
@@ -202,29 +292,30 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .section-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 4vw, 3rem);
+      font-size: clamp(2rem, 3.8vw, 2.9rem);
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .section-desc { font-size: 1rem; color: var(--text2); max-width: 540px; margin: 0 auto; line-height: 1.6; }
+    .section-title::after { display: none; }
+    .section-desc { font-size: 0.98rem; color: var(--text2); max-width: 560px; margin: 0 auto; line-height: 1.6; }
 
     /* ===== CATEGORIES GRID ===== */
-    .categories-section { padding: 100px 0; }
+    .categories-section { padding: 80px 0; }
     .categories-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 16px;
     }
     .category-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 16px;
+      border-radius: 18px;
+      padding: 24px 12px;
       text-align: center;
       cursor: pointer;
       transition: all 0.3s;
@@ -234,163 +325,144 @@
     }
     .category-card:hover {
       border-color: var(--gold);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(201,168,76,0.3);
-      background: linear-gradient(145deg, rgba(201,168,76,0.07), var(--card));
-      color: var(--text);
-      text-decoration: none;
+      transform: translateY(-5px);
+      box-shadow: var(--shadow), 0 0 0 1px rgba(212,175,55,0.25);
+      background: linear-gradient(145deg, rgba(212,175,55,0.08), var(--card));
     }
-    .category-icon { font-size: 2.4rem; margin-bottom: 10px; display: block; }
+    .category-icon { font-size: 2.2rem; margin-bottom: 8px; display: block; }
     .category-label { font-size: 0.82rem; font-weight: 600; }
 
-    /* ===== PRODUCTS GRID ===== */
-    .products-section { padding: 100px 0; }
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 28px;
+    /* ===== PRODUCTS SECTIONS ===== */
+    .products-section, .new-section, .limited-section, .rare-section, .sale-section, .soon-section, .also-like-section, .pokemon-section {
+      padding: 76px 0;
+    }
+    .pokemon-section {
+      background: linear-gradient(180deg, transparent 0%, rgba(250,204,21,0.04) 50%, transparent 100%);
+    }
+    .sale-section {
+      background: linear-gradient(180deg, transparent 0%, rgba(212,175,55,0.03) 50%, transparent 100%);
+    }
+    .soon-section {
+      background: linear-gradient(180deg, transparent 0%, rgba(124,58,237,0.04) 50%, transparent 100%);
+    }
+    .rare-section .section-title {
+      background: linear-gradient(135deg, var(--text) 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     /* ===== PROMO BANNERS ===== */
-    .promo-section { padding: 80px 0; }
+    .promo-section { padding: 64px 0 24px; }
     .promo-banners {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 22px;
     }
     .promo-banner {
-      border-radius: 24px;
-      padding: 40px 32px;
+      border-radius: 22px;
+      padding: 36px 30px;
       position: relative;
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.3s, box-shadow 0.3s;
-      min-height: 200px;
+      min-height: 210px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
+      color: #fff;
     }
-    .promo-banner:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+    .promo-banner:hover { transform: translateY(-6px); box-shadow: 0 24px 54px rgba(0,0,0,0.45); }
     .promo-banner.gold-banner {
-      background: linear-gradient(135deg, #1a1200 0%, #3d2900 40%, #c9a84c 100%);
-      border: 1px solid rgba(201,168,76,0.4);
+      background: linear-gradient(135deg, #161005 0%, #3d2a09 50%, #9b7820 100%);
+      border: 1px solid rgba(212,175,55,0.4);
     }
     .promo-banner.purple-banner {
-      background: linear-gradient(135deg, #0d0020 0%, #2a0060 40%, #7c3aed 100%);
-      border: 1px solid rgba(109,40,217,0.4);
+      background: linear-gradient(135deg, #0d0618 0%, #2b0f54 50%, #6d28d9 100%);
+      border: 1px solid rgba(124,58,237,0.4);
     }
     .promo-banner.blue-banner {
-      background: linear-gradient(135deg, #000d1a 0%, #001f3f 40%, #0ea5e9 100%);
+      background: linear-gradient(135deg, #061320 0%, #0b2d4d 50%, #0284c7 100%);
       border: 1px solid rgba(14,165,233,0.4);
     }
     .promo-banner-icon {
       position: absolute;
-      top: 20px;
-      right: 20px;
-      font-size: 4rem;
-      opacity: 0.3;
+      top: 18px;
+      right: 22px;
+      font-size: 3.4rem;
+      opacity: 0.28;
     }
     .promo-banner-eyebrow {
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      opacity: 0.7;
+      opacity: 0.8;
       margin-bottom: 8px;
     }
     .promo-banner-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .promo-banner-sub { font-size: 0.85rem; opacity: 0.75; margin-bottom: 20px; }
-    .promo-banner a { color: #fff; display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; }
-    .promo-banner a:hover { text-decoration: none; gap: 12px; }
+    .promo-banner-sub { font-size: 0.86rem; opacity: 0.82; margin-bottom: 18px; }
+    .promo-banner a { color: #fff; display: inline-flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 600; }
 
     /* ===== COUNTDOWN SECTION ===== */
-    .limited-section { padding: 100px 0; }
     .limited-header-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-bottom: 48px;
+      margin-bottom: 40px;
       flex-wrap: wrap;
       gap: 24px;
     }
-    .limited-countdown-wrap {
-      text-align: right;
-    }
+    .limited-countdown-wrap { text-align: right; }
     .limited-countdown-label {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--text2);
       margin-bottom: 8px;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
     }
-    .countdown-row {
-      display: flex;
-      gap: 12px;
-    }
+    .countdown-row { display: flex; gap: 10px; }
     .countdown-item {
       background: var(--card);
-      border: 1px solid rgba(201,168,76,0.3);
+      border: 1px solid rgba(212,175,55,0.3);
       border-radius: 12px;
-      padding: 12px 16px;
+      padding: 10px 14px;
       text-align: center;
-      min-width: 64px;
+      min-width: 60px;
     }
     .countdown-item strong {
       display: block;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: var(--gold);
       font-weight: 700;
     }
-    .countdown-item span { font-size: 0.7rem; color: var(--text2); text-transform: uppercase; }
+    .countdown-item span { font-size: 0.68rem; color: var(--text2); text-transform: uppercase; }
 
-    /* ===== SALE SECTION ===== */
-    .sale-section { padding: 100px 0; background: linear-gradient(180deg, transparent 0%, rgba(201,168,76,0.03) 50%, transparent 100%); }
-
-    /* ===== RARE SECTION ===== */
-    .rare-section { padding: 100px 0; }
-    .rare-section .section-title { background: linear-gradient(135deg, var(--text) 0%, var(--gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-
-    /* ===== POKEMON TCG SECTION ===== */
-    .pokemon-section {
-      padding: 100px 0;
-      background: linear-gradient(180deg, transparent 0%, rgba(250,204,21,0.04) 50%, transparent 100%);
-    }
-
-    /* ===== NEW ARRIVALS ===== */
-    .new-section { padding: 100px 0; }
-
-    /* ===== COMING SOON ===== */
-    .soon-section { padding: 100px 0; background: linear-gradient(180deg, transparent 0%, rgba(109,40,217,0.04) 50%, transparent 100%); }
-
-    /* ===== YOU MAY ALSO LIKE ===== */
-    .also-like-section { padding: 100px 0; }
-
-    /* ===== SEE MORE BUTTON ROW ===== */
-    .see-more-row { text-align: center; margin-top: 40px; }
+    .see-more-row { text-align: center; margin-top: 38px; }
 
     @media (max-width: 1024px) {
-      .hero-content { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; }
-      .hero-visual { display: none; }
+      .hero-content { grid-template-columns: 1fr; gap: 36px; }
+      .hero-stage { max-width: 440px; }
+      .trust-grid { grid-template-columns: 1fr 1fr; }
       .promo-banners { grid-template-columns: 1fr 1fr; }
       .promo-banners .promo-banner:last-child { grid-column: span 2; }
     }
     @media (max-width: 768px) {
       .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .trust-grid { grid-template-columns: 1fr; }
       .promo-banners { grid-template-columns: 1fr; }
       .promo-banners .promo-banner:last-child { grid-column: span 1; }
-      .products-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
       .limited-header-row { flex-direction: column; align-items: flex-start; }
       .limited-countdown-wrap { text-align: left; }
     }
   </style>
 </head>
 <body>
-  <!-- NAV INJECTION POINT -->
   <div id="nav-container"></div>
 
   <main>
@@ -401,53 +473,92 @@
       <div class="hero-content">
         <div class="hero-text">
           <div class="hero-eyebrow">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Преміальний магазин колекціонерів
+            ✨ Collector's Gallery · Лімітовані видання
           </div>
           <h1 class="hero-title">
-            Знайди свою<br/><span class="gold">ідеальну</span><br/>фігурку
+            Мистецтво<br/><span class="gold">колекційних</span><br/>фігурок та карток
           </h1>
           <p class="hero-subtitle">
-            Рідкісні та лімітовані видання з усього світу. Funko POP!, аніме-фігурки, Marvel, DC, LEGO та справжні раритети для справжніх колекціонерів.
+            Оригінальні статуетки Hot Toys, Funko POP!, аніме-скульптури, LEGO та рідкісні картки Pokémon TCG з гарантією автентичності та надійним захисним пакуванням.
           </p>
           <div class="hero-buttons">
-            <a href="catalog.html" class="btn btn-gold btn-lg">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              Переглянути каталог
-            </a>
-            <a href="catalog.html?filter=rare" class="btn btn-outline btn-lg">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              Рідкісні знахідки
-            </a>
+            <a href="catalog.html" class="btn btn-gold btn-lg">Переглянути каталог</a>
+            <a href="pokemon-cards.html" class="btn btn-outline btn-lg">🃏 Картки Pokémon</a>
+            <a href="catalog.html?filter=rare" class="btn btn-dark btn-lg">💎 Рідкісні</a>
           </div>
           <div class="hero-stats">
             <div class="hero-stat">
               <div class="hero-stat-value">5000+</div>
-              <div class="hero-stat-label">Фігурок у каталозі</div>
+              <div class="hero-stat-label">Позицій у каталозі</div>
             </div>
             <div class="hero-stat">
               <div class="hero-stat-value">500+</div>
-              <div class="hero-stat-label">Брендів та серій</div>
+              <div class="hero-stat-label">Світових брендів</div>
             </div>
             <div class="hero-stat">
               <div class="hero-stat-value">50K+</div>
-              <div class="hero-stat-label">Задоволених покупців</div>
+              <div class="hero-stat-label">Колекціонерів</div>
             </div>
             <div class="hero-stat">
               <div class="hero-stat-value">4.9★</div>
-              <div class="hero-stat-label">Середній рейтинг</div>
+              <div class="hero-stat-label">Рейтинг довіри</div>
             </div>
           </div>
         </div>
 
         <div class="hero-visual">
-          <div class="hero-ring"></div>
-          <div class="hero-ring"></div>
-          <div class="hero-ring"></div>
-          <div class="hero-center-card">
-            <div class="hero-center-icon">🏆</div>
-            <div class="hero-center-title">Преміальна колекція</div>
-            <div class="hero-center-sub">Рідкісні та лімітовані видання з усього світу</div>
+          <div class="hero-stage" id="hero-stage">
+            <img id="hero-stage-img" src="images/hero-showcase.jpg" alt="Iron Man MK85 1/6 Scale">
+            <div class="hero-stage-overlay">
+              <div class="hero-stage-top">
+                <span class="hero-stage-pill" id="hero-stage-badge">Hot Toys · 1/6 Scale</span>
+                <a href="product.html?id=9" id="hero-stage-link" class="btn btn-gold btn-sm">Детальніше →</a>
+              </div>
+              <div class="hero-stage-bottom">
+                <div>
+                  <div class="hero-stage-title" id="hero-stage-title">Iron Man MK85 Diecast</div>
+                  <div class="hero-stage-sub" id="hero-stage-sub">Avengers: Endgame · Музейна серія</div>
+                </div>
+                <div class="hero-stage-price" id="hero-stage-price">18 500 ₴</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-thumbs" id="hero-thumbs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TRUST STRIP ===== -->
+    <section class="trust-strip">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon">🛡️</div>
+            <div>
+              <div class="trust-title">100% Оригінал</div>
+              <div class="trust-sub">Тільки ліцензовані бренди та перевірені релізи</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">📦</div>
+            <div>
+              <div class="trust-title">Подвійний захист</div>
+              <div class="trust-sub">Протектори Toploader для карток та подвійні коробки</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">🚚</div>
+            <div>
+              <div class="trust-title">Безкоштовна доставка</div>
+              <div class="trust-sub">Для всіх замовлень від 2 000 ₴ по Україні</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">🏷️</div>
+            <div>
+              <div class="trust-title">Промокод COLLECTOR10</div>
+              <div class="trust-sub">Знижка 10% на перше замовлення у кошику</div>
+            </div>
           </div>
         </div>
       </div>
@@ -456,26 +567,26 @@
     <!-- ===== PROMO BANNERS ===== -->
     <section class="promo-section container anim">
       <div class="promo-banners">
-        <div class="promo-banner gold-banner">
+        <div class="promo-banner gold-banner" onclick="window.location.href='catalog.html?filter=rare'">
           <div class="promo-banner-icon">💎</div>
           <div class="promo-banner-eyebrow">Ексклюзив</div>
           <div class="promo-banner-title">Рідкісні знахідки</div>
-          <div class="promo-banner-sub">Лімітовані серії, яких більше не буде</div>
+          <div class="promo-banner-sub">Лімітовані серії, яких більше не буде у продажу</div>
           <a href="catalog.html?filter=rare">Дивитись →</a>
         </div>
-        <div class="promo-banner purple-banner">
+        <div class="promo-banner purple-banner" onclick="window.location.href='pokemon-cards.html'">
+          <div class="promo-banner-icon">🃏</div>
+          <div class="promo-banner-eyebrow">Окрема вкладка TCG</div>
+          <div class="promo-banner-title">Картки Pokémon Vault</div>
+          <div class="promo-banner-sub">Alt Art, Van Gogh Promo та Booster Box 151</div>
+          <a href="pokemon-cards.html">Відкрити картки →</a>
+        </div>
+        <div class="promo-banner blue-banner" onclick="window.location.href='catalog.html?filter=sale'">
           <div class="promo-banner-icon">⚡</div>
           <div class="promo-banner-eyebrow">Гаряча акція</div>
           <div class="promo-banner-title">До -25% знижки</div>
-          <div class="promo-banner-sub">Використай промокод COLLECTOR10</div>
+          <div class="promo-banner-sub">Додатково промокод COLLECTOR10 або POKEMON15</div>
           <a href="catalog.html?filter=sale">Всі акції →</a>
-        </div>
-        <div class="promo-banner blue-banner">
-          <div class="promo-banner-icon">🚀</div>
-          <div class="promo-banner-eyebrow">Новинки</div>
-          <div class="promo-banner-title">Щойно в каталозі</div>
-          <div class="promo-banner-sub">Нові надходження щотижня</div>
-          <a href="catalog.html?filter=new">Нові →</a>
         </div>
       </div>
     </section>
@@ -485,8 +596,8 @@
       <div class="container">
         <div class="section-header anim">
           <div class="section-eyebrow">Категорії</div>
-          <h2 class="section-title">Знайди своє</h2>
-          <p class="section-desc">Від Funko POP! до преміальних статуеток Hot Toys — у нас є все для справжнього колекціонера</p>
+          <h2 class="section-title">Знайди свою колекцію</h2>
+          <p class="section-desc">Від Funko POP! і карток Pokémon до преміальних статуеток Hot Toys та великих наборів LEGO</p>
         </div>
         <div class="categories-grid" id="categories-grid"></div>
       </div>
@@ -497,8 +608,8 @@
       <div class="container">
         <div class="section-header anim">
           <div class="section-eyebrow">Вибір редакції</div>
-          <h2 class="section-title">Рекомендовані</h2>
-          <p class="section-desc">Найпопулярніші та найвисокооцінені фігурки від нашого каталогу</p>
+          <h2 class="section-title">Рекомендовані експонати</h2>
+          <p class="section-desc">Найпопулярніші та найвисокооцінені колекційні товари нашого каталогу</p>
         </div>
         <div class="products-grid" id="featured-grid"></div>
         <div class="see-more-row anim">
@@ -541,7 +652,7 @@
           <div>
             <div class="section-eyebrow">⏳ Limited Edition</div>
             <h2 class="section-title">Лімітовані видання</h2>
-            <p class="section-desc" style="text-align:left">Лічені екземпляри. Не пропусти свій шанс!</p>
+            <p class="section-desc" style="text-align:left;margin:0;">Лічені екземпляри. Не пропусти свій шанс!</p>
           </div>
           <div class="limited-countdown-wrap">
             <div class="limited-countdown-label">Акція закінчується через</div>
@@ -610,7 +721,6 @@
     </section>
   </main>
 
-  <!-- FOOTER INJECTION POINT -->
   <div id="footer-container"></div>
 
   <script src="js/data.js"></script>

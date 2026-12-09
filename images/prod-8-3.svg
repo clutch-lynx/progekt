@@ -1,41 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
   <defs>
     <linearGradient id="bg8_3" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#061a14"/>
-      <stop offset="60%" stop-color="#065f46"/>
-      <stop offset="100%" stop-color="#09090b"/>
+      <stop offset="0%" stop-color="#061b14"/>
+      <stop offset="55%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#07070b"/>
     </linearGradient>
-    <radialGradient id="glow8_3" cx="50%" cy="42%" r="48%">
-      <stop offset="0%" stop-color="#34d399" stop-opacity="0.35"/>
+    <radialGradient id="spot8_3" cx="50%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="400" height="500" fill="url(#bg8_3)"/>
-  <rect width="400" height="500" fill="url(#glow8_3)"/>
-  <rect x="16" y="16" width="368" height="468" rx="18" fill="none" stroke="#c9a84c" stroke-opacity="0.35" stroke-width="1.5"/>
-  <!-- Top Bar -->
-  <rect x="32" y="32" width="160" height="24" rx="12" fill="rgba(0,0,0,0.45)" stroke="#34d399" stroke-opacity="0.5"/>
-  <text x="112" y="48" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#34d399" letter-spacing="1.5">АНІМЕ-ФІГУРКИ</text>
-  <text x="368" y="48" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#c9a84c" letter-spacing="1">#08 · GOOD SMILE</text>
-  <!-- Pedestal & Art -->
-  <ellipse cx="200" cy="318" rx="115" ry="18" fill="#000000" fill-opacity="0.55" stroke="#34d399" stroke-opacity="0.4"/>
-  <g transform="translate(200,190) rotate(-10) scale(1.25) translate(-200,-205)">
-        <rect x="135" y="140" width="130" height="130" rx="18" fill="none" stroke="#34d399" stroke-width="4"/>
-        <circle cx="165" cy="170" r="14" fill="#34d399" opacity="0.8"/>
-        <circle cx="200" cy="170" r="14" fill="#34d399" opacity="0.8"/>
-        <circle cx="235" cy="170" r="14" fill="#34d399" opacity="0.8"/>
-        <circle cx="165" cy="205" r="14" fill="#34d399" opacity="0.8"/>
-        <circle cx="200" cy="205" r="14" fill="#34d399" opacity="0.8"/>
-        <circle cx="235" cy="205" r="14" fill="#34d399" opacity="0.8"/>
-        <circle cx="165" cy="240" r="14" fill="#34d399" opacity="0.8"/>
-        <circle cx="200" cy="240" r="14" fill="#34d399" opacity="0.8"/>
-        <circle cx="235" cy="240" r="14" fill="#34d399" opacity="0.8"/>
-        </g>
-  <!-- Bottom Showcase Info -->
-  <rect x="28" y="348" width="344" height="116" rx="14" fill="rgba(10,10,14,0.72)" stroke="rgba(201,168,76,0.28)"/>
-  <text x="46" y="374" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#34d399" letter-spacing="2">DETAIL / HOLO VIEW</text>
-  <text x="46" y="404" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#ffffff">LINK BOTW</text>
-  <text x="46" y="426" font-family="Arial, sans-serif" font-size="13" fill="#cbd5e1">Breath of the Wild</text>
-  <text x="46" y="449" font-family="Arial, sans-serif" font-size="11" fill="#c9a84c">10 см · Nendoroid</text>
-  <text x="354" y="449" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.45)">COLLECTOR'S HUB</text>
+  <rect width="400" height="500" fill="url(#spot8_3)"/>
+  <rect x="16" y="16" width="368" height="468" rx="20" fill="none" stroke="#d4af37" stroke-opacity="0.28" stroke-width="1.2"/>
+  <ellipse cx="200" cy="296" rx="112" ry="18" fill="#000" fill-opacity="0.55" stroke="#34d399" stroke-opacity="0.45"/>
+  <g transform="translate(200,185) rotate(-8) scale(1.2) translate(-200,-185)"><polygon points="200,115 234,175 166,175" fill="#34d399"/><polygon points="166,175 200,235 132,235" fill="#34d399"/><polygon points="234,175 268,235 200,235" fill="#34d399"/></g>
+  <rect x="28" y="346" width="344" height="114" rx="16" fill="rgba(8,8,12,0.72)" stroke="rgba(212,175,55,0.28)"/>
+  <text x="46" y="373" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#34d399" letter-spacing="2">GOOD SMILE · GALLERY ANGLE</text>
+  <text x="46" y="405" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#ffffff">LINK BOTW</text>
+  <text x="46" y="430" font-family="Arial,sans-serif" font-size="13" fill="#cbd5e1">Zelda Nendoroid</text>
 </svg>

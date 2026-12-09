@@ -1,34 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
   <defs>
     <linearGradient id="bg13_2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#09090b"/>
-      <stop offset="60%" stop-color="#27272a"/>
-      <stop offset="100%" stop-color="#09090b"/>
+      <stop offset="0%" stop-color="#09090d"/>
+      <stop offset="55%" stop-color="#27272a"/>
+      <stop offset="100%" stop-color="#07070b"/>
     </linearGradient>
-    <radialGradient id="glow13_2" cx="50%" cy="42%" r="48%">
-      <stop offset="0%" stop-color="#facc15" stop-opacity="0.35"/>
+    <radialGradient id="spot13_2" cx="50%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#facc15" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="400" height="500" fill="url(#bg13_2)"/>
-  <rect width="400" height="500" fill="url(#glow13_2)"/>
-  <rect x="16" y="16" width="368" height="468" rx="18" fill="none" stroke="#c9a84c" stroke-opacity="0.35" stroke-width="1.5"/>
-  <!-- Top Bar -->
-  <rect x="32" y="32" width="160" height="24" rx="12" fill="rgba(0,0,0,0.45)" stroke="#facc15" stroke-opacity="0.5"/>
-  <text x="112" y="48" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#facc15" letter-spacing="1.5">DC COMICS</text>
-  <text x="368" y="48" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#c9a84c" letter-spacing="1">#13 · HOT TOYS</text>
-  <!-- Pedestal & Art -->
-  <ellipse cx="200" cy="318" rx="115" ry="18" fill="#000000" fill-opacity="0.55" stroke="#facc15" stroke-opacity="0.4"/>
-  <g transform="translate(200,205) rotate(12) scale(0.85) translate(-200,-205)">
-        <circle cx="200" cy="205" r="88" fill="none" stroke="#facc15" stroke-width="3" opacity="0.5"/>
-        <ellipse cx="200" cy="205" rx="82" ry="52" fill="#facc15" opacity="0.18"/>
-        <path d="M200 175 L210 188 L220 175 L226 198 Q255 182 285 190 Q262 215 250 232 Q232 218 215 228 L200 245 L185 228 Q168 218 150 232 Q138 215 115 190 Q145 182 174 198 L180 175 L190 188 Z" fill="#facc15"/>
-        </g>
-  <!-- Bottom Showcase Info -->
-  <rect x="28" y="348" width="344" height="116" rx="14" fill="rgba(10,10,14,0.72)" stroke="rgba(201,168,76,0.28)"/>
-  <text x="46" y="374" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#facc15" letter-spacing="2">COLLECTOR EDITION</text>
-  <text x="46" y="404" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#ffffff">BATMAN 1989</text>
-  <text x="46" y="426" font-family="Arial, sans-serif" font-size="13" fill="#cbd5e1">Michael Keaton Edition</text>
-  <text x="46" y="449" font-family="Arial, sans-serif" font-size="11" fill="#c9a84c">30 см · 1/6 Scale</text>
-  <text x="354" y="449" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.45)">COLLECTOR'S HUB</text>
+  <rect width="400" height="500" fill="url(#spot13_2)"/>
+  <rect x="16" y="16" width="368" height="468" rx="20" fill="none" stroke="#d4af37" stroke-opacity="0.28" stroke-width="1.2"/>
+  <ellipse cx="200" cy="296" rx="112" ry="18" fill="#000" fill-opacity="0.55" stroke="#facc15" stroke-opacity="0.45"/>
+  <g transform="translate(200,185) rotate(8) scale(0.9) translate(-200,-185)"><circle cx="200" cy="185" r="85" fill="#facc15" opacity="0.12"/><path d="M200 155 L212 170 L224 155 L230 180 Q262 162 292 172 Q268 198 255 218 Q236 202 216 214 L200 234 L184 214 Q164 202 145 218 Q132 198 108 172 Q138 162 170 180 L176 155 L188 170 Z" fill="#facc15"/></g>
+  <rect x="28" y="346" width="344" height="114" rx="16" fill="rgba(8,8,12,0.72)" stroke="rgba(212,175,55,0.28)"/>
+  <text x="46" y="373" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#facc15" letter-spacing="2">HOT TOYS · COLLECTOR DETAIL</text>
+  <text x="46" y="405" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#ffffff">BATMAN 1989</text>
+  <text x="46" y="430" font-family="Arial,sans-serif" font-size="13" fill="#cbd5e1">Michael Keaton</text>
 </svg>

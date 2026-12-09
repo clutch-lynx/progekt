@@ -1,35 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
   <defs>
     <linearGradient id="bg9_1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#220608"/>
-      <stop offset="60%" stop-color="#7f1d1d"/>
-      <stop offset="100%" stop-color="#09090b"/>
+      <stop offset="0%" stop-color="#240608"/>
+      <stop offset="55%" stop-color="#881337"/>
+      <stop offset="100%" stop-color="#07070b"/>
     </linearGradient>
-    <radialGradient id="glow9_1" cx="50%" cy="42%" r="48%">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    <radialGradient id="spot9_1" cx="50%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="400" height="500" fill="url(#bg9_1)"/>
-  <rect width="400" height="500" fill="url(#glow9_1)"/>
-  <rect x="16" y="16" width="368" height="468" rx="18" fill="none" stroke="#c9a84c" stroke-opacity="0.35" stroke-width="1.5"/>
-  <!-- Top Bar -->
-  <rect x="32" y="32" width="160" height="24" rx="12" fill="rgba(0,0,0,0.45)" stroke="#f59e0b" stroke-opacity="0.5"/>
-  <text x="112" y="48" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#f59e0b" letter-spacing="1.5">MARVEL</text>
-  <text x="368" y="48" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#c9a84c" letter-spacing="1">#09 · HOT TOYS</text>
-  <!-- Pedestal & Art -->
-  <ellipse cx="200" cy="318" rx="115" ry="18" fill="#000000" fill-opacity="0.55" stroke="#f59e0b" stroke-opacity="0.4"/>
-  <g transform="translate(200,205) rotate(0) scale(1.0) translate(-200,-205)">
-        <polygon points="200,130 265,245 135,245" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linejoin="round"/>
-        <circle cx="200" cy="205" r="34" fill="#fff" opacity="0.9"/>
-        <circle cx="200" cy="205" r="52" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="14 8"/>
-        <circle cx="200" cy="205" r="85" fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.4"/>
-        </g>
-  <!-- Bottom Showcase Info -->
-  <rect x="28" y="348" width="344" height="116" rx="14" fill="rgba(10,10,14,0.72)" stroke="rgba(201,168,76,0.28)"/>
-  <text x="46" y="374" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#f59e0b" letter-spacing="2">STUDIO SHOWCASE</text>
-  <text x="46" y="404" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#ffffff">IRON MAN MK85</text>
-  <text x="46" y="426" font-family="Arial, sans-serif" font-size="13" fill="#cbd5e1">Avengers: Endgame</text>
-  <text x="46" y="449" font-family="Arial, sans-serif" font-size="11" fill="#c9a84c">32 см · 1/6 Diecast</text>
-  <text x="354" y="449" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.45)">COLLECTOR'S HUB</text>
+  <rect width="400" height="500" fill="url(#spot9_1)"/>
+  <rect x="16" y="16" width="368" height="468" rx="20" fill="none" stroke="#d4af37" stroke-opacity="0.28" stroke-width="1.2"/>
+  <ellipse cx="200" cy="296" rx="112" ry="18" fill="#000" fill-opacity="0.55" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <g transform="translate(200,185) rotate(0) scale(1.0) translate(-200,-185)"><polygon points="200,115 268,185 200,255 132,185" fill="#fbbf24" opacity="0.28" stroke="#fbbf24" stroke-width="3.5"/><circle cx="200" cy="185" r="28" fill="#fbbf24"/></g>
+  <rect x="28" y="346" width="344" height="114" rx="16" fill="rgba(8,8,12,0.72)" stroke="rgba(212,175,55,0.28)"/>
+  <text x="46" y="373" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#fbbf24" letter-spacing="2">HOT TOYS · STUDIO EDITION</text>
+  <text x="46" y="405" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#ffffff">IRON MAN MK85</text>
+  <text x="46" y="430" font-family="Arial,sans-serif" font-size="13" fill="#cbd5e1">Avengers: Endgame</text>
 </svg>

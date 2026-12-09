@@ -9,11 +9,95 @@
   document.getElementById('nav-container').innerHTML = navHTML('home');
   document.getElementById('footer-container').innerHTML = footerHTML();
 
+  // ---- Hero Spotlight Stage ----
+  const HERO_SPOTLIGHTS = [
+    {
+      id: 9,
+      img: 'images/hero-showcase.jpg',
+      badge: 'Hot Toys · 1/6 Scale',
+      title: 'Iron Man MK85 Diecast',
+      sub: 'Avengers: Endgame · Музейна серія',
+      price: '18 500 ₴',
+      thumbLabel: 'Iron Man',
+    },
+    {
+      id: 1,
+      img: 'images/prod-1-1.jpg',
+      badge: 'Funko POP! · Marvel',
+      title: 'Spider-Man No Way Home',
+      sub: 'Офіційна вінілова фігурка · -15%',
+      price: '757 ₴',
+      thumbLabel: 'Spider-Man',
+    },
+    {
+      id: 5,
+      img: 'images/prod-5-1.jpg',
+      badge: 'MegaHouse · GEM Series',
+      title: 'Goku Ultra Instinct',
+      sub: 'Dragon Ball Super · Рідкісне видання',
+      price: '4 500 ₴',
+      thumbLabel: 'Goku UI',
+    },
+    {
+      id: 13,
+      img: 'images/prod-13-1.jpg',
+      badge: 'Hot Toys · DC Comics',
+      title: 'Batman 1989 Collector',
+      sub: 'Michael Keaton Edition · 1/6 Scale',
+      price: '15 800 ₴',
+      thumbLabel: 'Batman',
+    },
+  ];
+
+  function initHeroSpotlight() {
+    const thumbsWrap = document.getElementById('hero-thumbs');
+    const stageImg = document.getElementById('hero-stage-img');
+    const stageBadge = document.getElementById('hero-stage-badge');
+    const stageTitle = document.getElementById('hero-stage-title');
+    const stageSub = document.getElementById('hero-stage-sub');
+    const stagePrice = document.getElementById('hero-stage-price');
+    const stageLink = document.getElementById('hero-stage-link');
+    if (!thumbsWrap || !stageImg) return;
+
+    function selectSpotlight(idx) {
+      const s = HERO_SPOTLIGHTS[idx];
+      if (!s) return;
+      stageImg.style.opacity = '0.25';
+      setTimeout(() => {
+        stageImg.src = s.img;
+        stageImg.alt = s.title;
+        stageImg.onerror = () => { stageImg.onerror = null; stageImg.src = `images/prod-${s.id}-1.svg`; };
+        stageImg.style.opacity = '1';
+      }, 140);
+      stageBadge.textContent = s.badge;
+      stageTitle.textContent = s.title;
+      stageSub.textContent = s.sub;
+      stagePrice.textContent = s.price;
+      stageLink.href = `product.html?id=${s.id}`;
+      thumbsWrap.querySelectorAll('.hero-thumb-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+    }
+
+    thumbsWrap.innerHTML = HERO_SPOTLIGHTS.map((s, idx) => `
+      <button type="button" class="hero-thumb-btn ${idx === 0 ? 'active' : ''}" data-spot="${idx}">
+        <img src="${s.img}" alt="${s.thumbLabel}" onerror="this.onerror=null;this.src='images/prod-${s.id}-1.svg'">
+        <span>${s.thumbLabel}</span>
+      </button>
+    `).join('');
+
+    thumbsWrap.querySelectorAll('.hero-thumb-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectSpotlight(Number(btn.dataset.spot)));
+    });
+
+    selectSpotlight(0);
+  }
+
   // ---- Hero Particles ----
   function createParticles() {
     const container = document.getElementById('hero-particles');
     if (!container) return;
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 36; i++) {
       const span = document.createElement('span');
       span.style.left = Math.random() * 100 + '%';
       span.style.top = Math.random() * 100 + '%';
@@ -58,7 +142,7 @@
 
   // ---- Featured Products (8 products, diverse categories) ----
   function getFeaturedProducts(all) {
-    const catKeys = ['funko', 'anime', 'pokemon-cards', 'marvel', 'dc', 'lego', 'gaming', 'statues'];
+    const catKeys = ['funko', 'anime', 'pokemon-cards', 'marvel', 'dc', 'lego', 'gaming', 'cars'];
     const featured = [];
     catKeys.forEach(key => {
       const catProducts = all.filter(p => p.catKey === key && p.stock > 0);
@@ -92,6 +176,7 @@
   function init() {
     const all = getAllProducts();
     createParticles();
+    initHeroSpotlight();
     renderCategories();
 
     renderProducts('featured-grid', getFeaturedProducts(all));
