@@ -551,204 +551,204 @@ const PRODUCTS = [
   { id: 1, name: 'Funko POP! Spider-Man No Way Home', category: 'Funko POP!', catKey: 'funko', price: 890, discount: 15, rating: 4.8, reviews: 234, stock: 12, isNew: true, isLimited: false, isRare: false, isSoon: false,
     description: 'Офіційна фігурка Funko POP! Людини-Павука з фільму "Немає дороги додому". Висота 10 см, вінілова, у коробці з вікном. Ідеальний подарунок для фанатів Marvel.',
     specs: { height: '10 см', material: 'Вініл', brand: 'Funko', collection: 'Marvel Studios', year: '2024', edition: 'Стандартна' },
-    images: ['images/prod-1-1.svg','images/prod-1-2.svg','images/prod-1-3.svg'],
+    images: ['images/1.webp','images/prod-1-2.svg','images/prod-1-3.svg'],
     tags: ['marvel','spiderman','funko'] },
 
   { id: 2, name: 'Funko POP! Batman Dark Knight', category: 'Funko POP!', catKey: 'funko', price: 950, discount: 0, rating: 4.7, reviews: 189, stock: 8, isNew: false, isLimited: false, isRare: false, isSoon: false,
     description: 'Фігурка Funko POP! Бетмена з серії Dark Knight. Деталізована вінілова фігурка з культового фільму Крістофера Нолана.',
     specs: { height: '10 см', material: 'Вініл', brand: 'Funko', collection: 'DC Comics', year: '2023', edition: 'Стандартна' },
-    images: ['images/prod-2-1.svg','images/prod-2-2.svg','images/prod-2-3.svg'],
+    images: ['images/2.webp','images/prod-2-2.svg','images/prod-2-3.svg'],
     tags: ['dc','batman','funko'] },
 
   { id: 3, name: 'Funko POP! Naruto Uzumaki (Chrome)', category: 'Funko POP!', catKey: 'funko', price: 1250, discount: 0, rating: 4.9, reviews: 412, stock: 3, isNew: false, isLimited: true, isRare: false, isSoon: false,
     description: 'Лімітована хромована версія фігурки Наруто Удзумакі. Ексклюзивне видання з блискучим металевим покриттям. Нумерована серія.',
     specs: { height: '10 см', material: 'Вініл + Хром', brand: 'Funko', collection: 'Naruto Shippuden', year: '2024', edition: 'Лімітована' },
-    images: ['images/prod-3-1.svg','images/prod-3-2.svg','images/prod-3-3.svg'],
+    images: ['images/3.jpg','images/prod-3-2.svg','images/prod-3-3.svg'],
     tags: ['anime','naruto','funko','limited'] },
 
   { id: 4, name: 'Funko POP! Thanos Infinity Gauntlet', category: 'Funko POP!', catKey: 'funko', price: 780, discount: 10, rating: 4.6, reviews: 156, stock: 15, isNew: false, isLimited: false, isRare: false, isSoon: false,
     description: 'Фігурка Таноса з рукавичкою Нескінченності. Велика версія Super Sized 6 дюймів.',
     specs: { height: '15 см', material: 'Вініл', brand: 'Funko', collection: 'Avengers: Endgame', year: '2023', edition: 'Super Sized' },
-    images: ['images/prod-4-1.svg','images/prod-4-2.svg','images/prod-4-3.svg'],
+    images: ['images/4.jpg','images/prod-4-2.svg','images/prod-4-3.svg'],
     tags: ['marvel','thanos','funko'] },
 
   // ---- Anime ----
   { id: 5, name: 'Figurine Goku Ultra Instinct — MegaHouse', category: 'Аніме-фігурки', catKey: 'anime', price: 4500, discount: 0, rating: 5.0, reviews: 87, stock: 2, isNew: false, isLimited: false, isRare: true, isSoon: false,
     description: 'Преміальна статуетка Гоку у формі Ультра Інстинкт від MegaHouse. PVC, POM фігурка GEM серії. Захоплюючі деталі і чудова поза — справжня перлина колекції.',
     specs: { height: '28 см', material: 'PVC / ABS', brand: 'MegaHouse', collection: 'Dragon Ball Super', year: '2024', edition: 'GEM Series' },
-    images: ['images/prod-5-1.svg','images/prod-5-2.svg','images/prod-5-3.svg'],
+    images: ['images/prod-5-1.jpg','images/prod-5-2.svg','images/prod-5-3.svg'],
     tags: ['anime','dragonball','goku','rare'] },
 
   { id: 6, name: 'Nendoroid Rem Re:Zero #663', category: 'Аніме-фігурки', catKey: 'anime', price: 2800, discount: 0, rating: 4.9, reviews: 203, stock: 5, isNew: false, isLimited: false, isRare: false, isSoon: false,
     description: 'Офіційний Нендоройд Рем з Re:Zero від Good Smile Company. У комплекті 3 змінних обличчя та аксесуари. Шарнірна фігурка 10 см.',
     specs: { height: '10 см', material: 'ABS / PVC', brand: 'Good Smile Company', collection: 'Re:Zero', year: '2023', edition: 'Стандартна' },
-    images: ['images/prod-6-1.svg','images/prod-6-2.svg','images/prod-6-3.svg'],
+    images: ['images/6.jpg','images/prod-6-2.svg','images/prod-6-3.svg'],
     tags: ['anime','rezero','nendoroid'] },
 
   { id: 7, name: 'Scale Figure Makima Chainsaw Man 1/7', category: 'Аніме-фігурки', catKey: 'anime', price: 6200, discount: 20, rating: 4.8, reviews: 134, stock: 1, isNew: true, isLimited: true, isRare: true, isSoon: false,
     description: 'Масштабна фігурка Макіми з Людини-Бензопили 1/7 від Kotobukiya. Неймовірна деталізація і якість покриття. Лімітоване перше видання з сертифікатом.',
     specs: { height: '24 см', material: 'PVC / ABS', brand: 'Kotobukiya', collection: 'Chainsaw Man', year: '2025', edition: '1/7 Scale Limited' },
-    images: ['images/prod-7-1.svg','images/prod-7-2.svg','images/prod-7-3.svg'],
+    images: ['images/7.jpg','images/prod-7-2.svg','images/prod-7-3.svg'],
     tags: ['anime','chainsawman','scale','rare','limited'] },
 
   { id: 8, name: 'Nendoroid Link Breath of the Wild', category: 'Аніме-фігурки', catKey: 'anime', price: 2400, discount: 0, rating: 4.7, reviews: 98, stock: 7, isNew: false, isLimited: false, isRare: false, isSoon: false,
     description: 'Нендоройд Лінка з гри Breath of the Wild від Good Smile Company. У комплекті меч, щит, лук і аксесуари.',
     specs: { height: '10 см', material: 'ABS / PVC', brand: 'Good Smile Company', collection: 'The Legend of Zelda', year: '2023', edition: 'Стандартна' },
-    images: ['images/prod-8-1.svg','images/prod-8-2.svg','images/prod-8-3.svg'],
+    images: ['images/8.jpg','images/prod-8-2.svg','images/prod-8-3.svg'],
     tags: ['gaming','zelda','link','nendoroid'] },
 
   // ---- Marvel ----
   { id: 9, name: 'Hot Toys Iron Man MK85 1/6 Scale', category: 'Marvel', catKey: 'marvel', price: 18500, discount: 0, rating: 5.0, reviews: 45, stock: 1, isNew: false, isLimited: false, isRare: true, isSoon: false,
     description: 'Колекційна фігурка Залізної Людини MK85 у масштабі 1/6 від Hot Toys. Більше 50 точок артикуляції, текстильний костюм, LED підсвічування. Справжній музейний експонат.',
     specs: { height: '32 см', material: 'Пластик / Метал / Тканина', brand: 'Hot Toys', collection: 'Avengers: Endgame', year: '2024', edition: '1/6 Scale' },
-    images: ['images/prod-9-1.svg','images/prod-9-2.svg','images/prod-9-3.svg'],
+    images: ['images/prod-9-1.jpg','images/prod-9-2.svg','images/prod-9-3.svg'],
     tags: ['marvel','ironman','hottoys','rare'] },
 
   { id: 10, name: 'Marvel Legends Wolverine (Logan)', category: 'Marvel', catKey: 'marvel', price: 1450, discount: 0, rating: 4.5, reviews: 167, stock: 9, isNew: false, isLimited: false, isRare: false, isSoon: false,
     description: 'Фігурка Росомахи з серії Marvel Legends від Hasbro. 15 см, 20+ точок артикуляції, з аксесуарами.',
     specs: { height: '15 см', material: 'PVC / ABS', brand: 'Hasbro', collection: 'Marvel Legends', year: '2023', edition: 'Стандартна' },
-    images: ['images/prod-10-1.svg','images/prod-10-2.svg','images/prod-10-3.svg'],
+    images: ['images/10.jpg','images/prod-10-2.svg','images/prod-10-3.svg'],
     tags: ['marvel','wolverine','legends'] },
 
   { id: 11, name: 'Funko POP! Deadpool & Wolverine Duo', category: 'Marvel', catKey: 'marvel', price: 1680, discount: 25, rating: 4.9, reviews: 321, stock: 6, isNew: true, isLimited: false, isRare: false, isSoon: false,
     description: 'Ексклюзивний набір двох фігурок Дедпула і Росомахи з однойменного фільму 2024 року. Дует Pack.',
     specs: { height: '10 см', material: 'Вініл', brand: 'Funko', collection: 'Deadpool & Wolverine', year: '2025', edition: '2-Pack' },
-    images: ['images/prod-11-1.svg','images/prod-11-2.svg','images/prod-11-3.svg'],
+    images: ['images/11.jpg','images/prod-11-2.svg','images/prod-11-3.svg'],
     tags: ['marvel','deadpool','wolverine','funko'] },
 
   // ---- DC Comics ----
   { id: 12, name: 'McFarlane Toys The Joker (Folie à Deux)', category: 'DC Comics', catKey: 'dc', price: 2100, discount: 0, rating: 4.4, reviews: 78, stock: 11, isNew: true, isLimited: false, isRare: false, isSoon: false,
     description: 'Офіційна фігурка Джокера від McFarlane Toys. Деталізована, рухомі суглоби, з аксесуарами.',
     specs: { height: '18 см', material: 'PVC / ABS', brand: 'McFarlane Toys', collection: 'DC Multiverse', year: '2025', edition: 'Стандартна' },
-    images: ['images/prod-12-1.svg','images/prod-12-2.svg','images/prod-12-3.svg'],
+    images: ['images/12.jpg','images/prod-12-2.svg','images/prod-12-3.svg'],
     tags: ['dc','joker','mcfarlane'] },
 
   { id: 13, name: 'Hot Toys Batman (1989) Michael Keaton', category: 'DC Comics', catKey: 'dc', price: 15800, discount: 0, rating: 5.0, reviews: 32, stock: 1, isNew: false, isLimited: false, isRare: true, isSoon: false,
     description: 'Іконічна фігурка Бетмена 1989 року у виконанні Майкла Кітона від Hot Toys. 1/6 масштаб, текстильний костюм, аксесуари.',
     specs: { height: '30 см', material: 'Пластик / Метал / Тканина', brand: 'Hot Toys', collection: 'Batman (1989)', year: '2023', edition: '1/6 Scale' },
-    images: ['images/prod-13-1.svg','images/prod-13-2.svg','images/prod-13-3.svg'],
+    images: ['images/prod-13-1.jpg','images/prod-13-2.svg','images/prod-13-3.svg'],
     tags: ['dc','batman','hottoys','rare'] },
 
   // ---- LEGO ----
   { id: 14, name: 'LEGO Star Wars Millennium Falcon 75257', category: 'LEGO', catKey: 'lego', price: 8900, discount: 0, rating: 4.9, reviews: 445, stock: 4, isNew: false, isLimited: false, isRare: false, isSoon: false,
     description: 'Легендарний LEGO Star Wars Millennium Falcon. 1351 деталь, мінімальний вік 9+. Включає персонажів Хана Соло, Чубаки, Рей та ін.',
     specs: { height: '14 см', material: 'ABS Пластик', brand: 'LEGO', collection: 'Star Wars', year: '2023', edition: 'Стандартна' },
-    images: ['images/prod-14-1.svg','images/prod-14-2.svg','images/prod-14-3.svg'],
+    images: ['images/prod-14-1.jpg','images/prod-14-2.svg','images/prod-14-3.svg'],
     tags: ['lego','starwars'] },
 
   { id: 15, name: 'LEGO Icons Botanicals Bouquet 10280', category: 'LEGO', catKey: 'lego', price: 2400, discount: 10, rating: 4.8, reviews: 234, stock: 18, isNew: false, isLimited: false, isRare: false, isSoon: false,
     description: 'LEGO Icons квітковий букет. 756 деталей, красивий декор для дому або офісу. Відмінний подарунок.',
     specs: { height: '21 см', material: 'ABS Пластик', brand: 'LEGO', collection: 'Icons Botanicals', year: '2023', edition: 'Стандартна' },
-    images: ['images/prod-15-1.svg','images/prod-15-2.svg','images/prod-15-3.svg'],
+    images: ['images/15.jpg','images/prod-15-2.svg','images/prod-15-3.svg'],
     tags: ['lego','botanical'] },
 
   { id: 16, name: 'LEGO Creator Expert Eiffel Tower 10307', category: 'LEGO', catKey: 'lego', price: 12500, discount: 0, rating: 4.9, reviews: 189, stock: 3, isNew: false, isLimited: false, isRare: false, isSoon: false,
     description: 'Іконічна Ейфелева вежа від LEGO Creator Expert. 10001 деталь, висота 149 см! Найбільший LEGO набір.',
     specs: { height: '149 см (у зборі)', material: 'ABS Пластик', brand: 'LEGO', collection: 'Creator Expert', year: '2023', edition: 'Creator Expert' },
-    images: ['images/prod-16-1.svg','images/prod-16-2.svg','images/prod-16-3.svg'],
+    images: ['images/16.jpg','images/prod-16-2.svg','images/prod-16-3.svg'],
     tags: ['lego','architecture'] },
 
   // ---- Gaming ----
   { id: 17, name: 'Nendoroid Geralt of Rivia (The Witcher)', category: 'Ігрові персонажі', catKey: 'gaming', price: 3100, discount: 0, rating: 4.8, reviews: 112, stock: 6, isNew: false, isLimited: false, isRare: false, isSoon: false,
     description: 'Нендоройд Геральта з Рівії від Good Smile Company. У комплекті 3 обличчя, Цирі-фігурка та аксесуари.',
     specs: { height: '10 см', material: 'ABS / PVC', brand: 'Good Smile Company', collection: 'The Witcher 3', year: '2024', edition: 'DX Version' },
-    images: ['images/prod-17-1.svg','images/prod-17-2.svg','images/prod-17-3.svg'],
+    images: ['images/17.jpg','images/prod-17-2.svg','images/prod-17-3.svg'],
     tags: ['gaming','witcher','nendoroid'] },
 
   { id: 18, name: 'Dark Souls — Solaire of Astora Figma', category: 'Ігрові персонажі', catKey: 'gaming', price: 3800, discount: 0, rating: 4.9, reviews: 67, stock: 2, isNew: false, isLimited: false, isRare: true, isSoon: false,
     description: 'Figma фігурка Солера з Астора з Dark Souls. Шарнірна, висока деталізація, у комплекті аксесуари та підставка.',
     specs: { height: '15 см', material: 'ABS / PVC', brand: 'Max Factory', collection: 'Dark Souls', year: '2023', edition: 'Figma' },
-    images: ['images/prod-18-1.svg','images/prod-18-2.svg','images/prod-18-3.svg'],
+    images: ['images/18.jpg','images/prod-18-2.svg','images/prod-18-3.svg'],
     tags: ['gaming','darksouls','figma','rare'] },
 
   { id: 19, name: 'Funko POP! Kratos — God of War Ragnarök', category: 'Ігрові персонажі', catKey: 'gaming', price: 950, discount: 0, rating: 4.6, reviews: 143, stock: 14, isNew: true, isLimited: false, isRare: false, isSoon: false,
     description: 'Офіційний Funko POP! Кратоса з God of War Ragnarök. Вінілова фігурка з бойовою позою.',
     specs: { height: '10 см', material: 'Вініл', brand: 'Funko', collection: 'God of War', year: '2024', edition: 'Стандартна' },
-    images: ['images/prod-19-1.svg','images/prod-19-2.svg','images/prod-19-3.svg'],
+    images: ['images/19.jpg','images/prod-19-2.svg','images/prod-19-3.svg'],
     tags: ['gaming','godofwar','funko'] },
 
   // ---- Films / Series ----
   { id: 20, name: 'Star Wars Black Series Darth Vader', category: 'Фільми та серіали', catKey: 'films', price: 2200, discount: 0, rating: 4.8, reviews: 289, stock: 10, isNew: false, isLimited: false, isRare: false, isSoon: false,
     description: 'Фігурка Дарта Вейдера з серії Black Series від Hasbro. 15 см, деталізована артикуляція, з розсувним червоним мечем.',
     specs: { height: '15 см', material: 'PVC / ABS', brand: 'Hasbro', collection: 'Star Wars Black Series', year: '2024', edition: 'Стандартна' },
-    images: ['images/prod-20-1.svg','images/prod-20-2.svg','images/prod-20-3.svg'],
+    images: ['images/20.jpg','images/prod-20-2.svg','images/prod-20-3.svg'],
     tags: ['starwars','darthvader','blackseries'] },
 
   { id: 21, name: 'The Mandalorian & Grogu — 1/6 Scale', category: 'Фільми та серіали', catKey: 'films', price: 9800, discount: 15, rating: 5.0, reviews: 54, stock: 2, isNew: false, isLimited: true, isRare: true, isSoon: false,
     description: 'Лімітований набір Мандалорця і Малюка Йоди у масштабі 1/6 від Hot Toys. Неймовірна деталізація, текстильний одяг.',
     specs: { height: '30 см (Мандалорець), 11 см (Ґрогу)', material: 'Пластик / Метал / Тканина', brand: 'Hot Toys', collection: 'The Mandalorian', year: '2024', edition: '1/6 Scale Set' },
-    images: ['images/prod-21-1.svg','images/prod-21-2.svg','images/prod-21-3.svg'],
+    images: ['images/21.jpg','images/prod-21-2.svg','images/prod-21-3.svg'],
     tags: ['starwars','mandalorian','hottoys','limited','rare'] },
 
   // ---- Cars ----
   { id: 22, name: 'Hot Wheels RLC Exclusive Ferrari 250 GTO', category: 'Колекційні машинки', catKey: 'cars', price: 3400, discount: 0, rating: 4.7, reviews: 76, stock: 1, isNew: false, isLimited: true, isRare: true, isSoon: false,
     description: 'Ексклюзивна модель Ferrari 250 GTO з лінії Hot Wheels RLC. Металевий корпус, реалістичне оздоблення, нумерована серія.',
     specs: { height: '5 см', material: 'Лита сталь / Пластик', brand: 'Hot Wheels', collection: 'RLC Exclusive', year: '2024', edition: 'Нумерована' },
-    images: ['images/prod-22-1.svg','images/prod-22-2.svg','images/prod-22-3.svg'],
+    images: ['images/prod-22-1.jpg','images/prod-22-2.svg','images/prod-22-3.svg'],
     tags: ['cars','hotwheels','ferrari','limited','rare'] },
 
   { id: 23, name: 'Matchbox Superfast 1970 Ford Escort', category: 'Колекційні машинки', catKey: 'cars', price: 680, discount: 0, rating: 4.3, reviews: 45, stock: 20, isNew: false, isLimited: false, isRare: false, isSoon: false,
     description: 'Вінтажна модель Ford Escort 1970 р. з серії Matchbox Superfast. Відтворення оригінальної моделі 1970-х.',
     specs: { height: '5 см', material: 'Лита сталь', brand: 'Matchbox', collection: 'Superfast Heritage', year: '2023', edition: 'Стандартна' },
-    images: ['images/prod-23-1.svg','images/prod-23-2.svg','images/prod-23-3.svg'],
+    images: ['images/23.jpg','images/prod-23-2.svg','images/prod-23-3.svg'],
     tags: ['cars','matchbox','vintage'] },
 
   // ---- Statues ----
   { id: 24, name: 'Iron Studios Batman 1/10 — Art Scale', category: 'Статуетки', catKey: 'statues', price: 5600, discount: 0, rating: 4.9, reviews: 38, stock: 3, isNew: false, isLimited: false, isRare: true, isSoon: false,
     description: 'Преміальна статуетка Бетмена 1/10 від Iron Studios. Ручний розпис, деталізована основа.',
     specs: { height: '21 см', material: 'PVC / Поліуретан', brand: 'Iron Studios', collection: 'DC Comics', year: '2024', edition: 'Art Scale 1/10' },
-    images: ['images/prod-24-1.svg','images/prod-24-2.svg','images/prod-24-3.svg'],
+    images: ['images/24.jpg','images/prod-24-2.svg','images/prod-24-3.svg'],
     tags: ['dc','batman','ironstudios','rare'] },
 
   { id: 25, name: 'Sideshow Premium Format The Hulk', category: 'Статуетки', catKey: 'statues', price: 24000, discount: 0, rating: 5.0, reviews: 12, stock: 1, isNew: false, isLimited: true, isRare: true, isSoon: false,
     description: 'Масштабна статуетка Халка від Sideshow Collectibles. Premium Format, 55 см висота, ручний розпис, лімітований тираж 2000 шт.',
     specs: { height: '55 см', material: 'Поліуретанова смола / Тканина', brand: 'Sideshow', collection: 'Marvel', year: '2024', edition: 'Premium Format' },
-    images: ['images/prod-25-1.svg','images/prod-25-2.svg','images/prod-25-3.svg'],
+    images: ['images/25.jpg','images/prod-25-2.svg','images/prod-25-3.svg'],
     tags: ['marvel','hulk','sideshow','rare','limited'] },
 
   // ---- Plush ----
   { id: 26, name: 'Pokémon Gengar Plush XXL (45 см)', category: 'М\'які іграшки', catKey: 'plush', price: 890, discount: 0, rating: 4.8, reviews: 312, stock: 25, isNew: false, isLimited: false, isRare: false, isSoon: false,
     description: 'Велика м\'яка іграшка Генгара XXL 45 см від Pokémon Center. Офіційний ліцензований товар.',
     specs: { height: '45 см', material: 'Поліестер / Плюш', brand: 'Pokémon Center', collection: 'Pokémon', year: '2024', edition: 'XXL' },
-    images: ['images/prod-26-1.svg','images/prod-26-2.svg','images/prod-26-3.svg'],
+    images: ['images/26.jpg','images/prod-26-2.svg','images/prod-26-3.svg'],
     tags: ['pokemon','plush','gengar'] },
 
   { id: 27, name: 'Baby Yoda (Grogu) Plush 30 см', category: 'М\'які іграшки', catKey: 'plush', price: 650, discount: 20, rating: 4.9, reviews: 487, stock: 30, isNew: false, isLimited: false, isRare: false, isSoon: false,
     description: 'Офіційна м\'яка іграшка Малюка Йоди (Ґрогу) 30 см від Hasbro. З мімічними вушками.',
     specs: { height: '30 см', material: 'Поліестер / Плюш', brand: 'Hasbro', collection: 'The Mandalorian', year: '2024', edition: 'Стандартна' },
-    images: ['images/prod-27-1.svg','images/prod-27-2.svg','images/prod-27-3.svg'],
+    images: ['images/27.jpg','images/prod-27-2.svg','images/prod-27-3.svg'],
     tags: ['starwars','grogu','plush'] },
 
   // ---- Rare & Limited ----
   { id: 28, name: 'Mezco One:12 Judge Dredd (Comic Edition)', category: 'Рідкісні та лімітовані', catKey: 'rare', price: 7200, discount: 0, rating: 5.0, reviews: 18, stock: 1, isNew: false, isLimited: true, isRare: true, isSoon: false,
     description: 'Ультра рідкісна фігурка Судді Дредда від Mezco у стилі коміксів. 1/12 масштаб, тканинний одяг, зброя.',
     specs: { height: '15 см', material: 'PVC / Метал / Тканина', brand: 'Mezco', collection: 'Judge Dredd', year: '2022', edition: '1/12 Comic Edition' },
-    images: ['images/prod-28-1.svg','images/prod-28-2.svg','images/prod-28-3.svg'],
+    images: ['images/28.jpg','images/prod-28-2.svg','images/prod-28-3.svg'],
     tags: ['rare','limited','mezco','judgedredd'] },
 
   { id: 29, name: 'Transformers MPM-12 Optimus Prime', category: 'Рідкісні та лімітовані', catKey: 'rare', price: 11500, discount: 0, rating: 4.8, reviews: 29, stock: 2, isNew: false, isLimited: true, isRare: true, isSoon: false,
     description: 'Офіційна Masterpiece Movie серія Оптимуса Прайма MPM-12. Трансформується, 32 см висота. Лімітований випуск.',
     specs: { height: '32 см', material: 'ABS / PVC / Метал', brand: 'Takara Tomy', collection: 'Transformers Masterpiece', year: '2024', edition: 'MPM-12' },
-    images: ['images/prod-29-1.svg','images/prod-29-2.svg','images/prod-29-3.svg'],
+    images: ['images/29.jpg','images/prod-29-2.svg','images/prod-29-3.svg'],
     tags: ['rare','limited','transformers'] },
 
   { id: 30, name: 'Alien Xenomorph Big Chap 1/6 (NECA)', category: 'Рідкісні та лімітовані', catKey: 'rare', price: 8900, discount: 0, rating: 5.0, reviews: 22, stock: 1, isNew: true, isLimited: true, isRare: true, isSoon: false,
     description: 'Іконічна велика фігурка Ксеноморфа від NECA. 46 см висота, рухомий хвіст та щелепа, рідкісний раритет.',
     specs: { height: '46 см', material: 'PVC / Гума', brand: 'NECA', collection: 'Alien', year: '2023', edition: 'Ultimate 1/6' },
-    images: ['images/prod-30-1.svg','images/prod-30-2.svg','images/prod-30-3.svg'],
+    images: ['images/30.jpg','images/prod-30-2.svg','images/prod-30-3.svg'],
     tags: ['rare','limited','neca','alien'] },
 
   // ---- Coming Soon ----
   { id: 31, name: 'Funko POP! Dune Part Two Paul Atreides', category: 'Funko POP!', catKey: 'funko', price: 950, discount: 0, rating: 0, reviews: 0, stock: 0, isNew: false, isLimited: false, isRare: false, isSoon: true,
     description: 'Нова фігурка Пола Атрейдеса з Дюни — Частина Два. Очікується незабаром.',
     specs: { height: '10 см', material: 'Вініл', brand: 'Funko', collection: 'Dune Part Two', year: '2025', edition: 'Стандартна' },
-    images: ['images/prod-31-1.svg','images/prod-31-2.svg','images/prod-31-3.svg'],
+    images: ['images/31.jpg','images/prod-31-2.svg','images/prod-31-3.svg'],
     tags: ['funko','dune','soon'] },
 
   { id: 32, name: 'Hot Toys Captain America Brave New World', category: 'Marvel', catKey: 'marvel', price: 16500, discount: 0, rating: 0, reviews: 0, stock: 0, isNew: false, isLimited: true, isRare: false, isSoon: true,
     description: 'Нова фігурка 1/6 Капітана Америки з фільму Brave New World від Hot Toys. Прийом передзамовлень.',
     specs: { height: '31 см', material: 'Пластик / Метал / Тканина', brand: 'Hot Toys', collection: 'Captain America: Brave New World', year: '2025', edition: '1/6 Scale' },
-    images: ['images/prod-32-1.svg','images/prod-32-2.svg','images/prod-32-3.svg'],
+    images: ['images/32.jpg','images/prod-32-2.svg','images/prod-32-3.svg'],
     tags: ['marvel','captain','hottoys','limited','soon'] },
 
   // ---- Pokémon Cards (TCG) ----
@@ -763,49 +763,49 @@ const PRODUCTS = [
     description: 'Культова ексклюзивна промо-картка Pikachu у сірому фетровому капелюсі (коллаборація Pokémon × Van Gogh Museum Amsterdam, SVP EN 085). Заводська прозора упаковка.',
     specs: { height: '8.8 × 6.3 см', material: 'Колекційний картон', brand: 'The Pokémon Company', collection: 'SV Black Star Promos', year: '2024', edition: 'Museum Promo' },
     tcgMeta: { type: 'electric', typeLabel: '⚡ Electric', rarity: 'Promo', cardNumber: 'SVP EN 085', condition: 'Sealed Mint' },
-    images: ['images/prod-34-1.svg','images/prod-34-2.svg','images/prod-34-3.svg'],
+    images: ['images/34.jpg','images/prod-34-2.svg','images/prod-34-3.svg'],
     tags: ['pokemon','cards','pikachu','vangogh','promo','limited','rare'] },
 
   { id: 35, name: 'Umbreon VMAX Alt Art — Evolving Skies #215', category: 'Картки Pokémon', catKey: 'pokemon-cards', price: 29500, discount: 0, rating: 5.0, reviews: 48, stock: 1, isNew: false, isLimited: true, isRare: true, isSoon: false,
     description: 'Легендарна "Moonbreon" — найбажаніша картка сучасної ери Sword & Shield! Umbreon VMAX Secret Alternate Art (#215/203) із сету Evolving Skies. Ідеальне центрування.',
     specs: { height: '8.8 × 6.3 см', material: 'Textured Foil Holo', brand: 'The Pokémon Company', collection: 'Evolving Skies', year: '2023', edition: 'Alt Art Secret Rare' },
     tcgMeta: { type: 'dark', typeLabel: '🌙 Dark', rarity: 'Alt Art', cardNumber: '215/203', condition: 'Mint (M)' },
-    images: ['images/prod-35-1.svg','images/prod-35-2.svg','images/prod-35-3.svg'],
+    images: ['images/35.jpg','images/prod-35-2.svg','images/prod-35-3.svg'],
     tags: ['pokemon','cards','umbreon','moonbreon','altart','rare'] },
 
   { id: 36, name: 'Mewtwo & Mew GX Tag Team — Unified Minds #222', category: 'Картки Pokémon', catKey: 'pokemon-cards', price: 4200, discount: 15, rating: 4.9, reviews: 73, stock: 4, isNew: false, isLimited: false, isRare: true, isSoon: false,
     description: 'Дует-картка Mewtwo & Mew GX Tag Team Full Art із сету Sun & Moon Unified Minds. Текстурований голографічний візерунок, англійська мова.',
     specs: { height: '8.8 × 6.3 см', material: 'Textured Foil', brand: 'The Pokémon Company', collection: 'Unified Minds', year: '2023', edition: 'Ultra Rare' },
     tcgMeta: { type: 'psychic', typeLabel: '🔮 Psychic', rarity: 'Ultra Rare', cardNumber: '222/236', condition: 'Near Mint (NM)' },
-    images: ['images/prod-36-1.svg','images/prod-36-2.svg','images/prod-36-3.svg'],
+    images: ['images/36.jpg','images/prod-36-2.svg','images/prod-36-3.svg'],
     tags: ['pokemon','cards','mewtwo','mew','tagteam'] },
 
   { id: 37, name: 'Rayquaza VMAX Alt Art — Evolving Skies #218', category: 'Картки Pokémon', catKey: 'pokemon-cards', price: 14900, discount: 0, rating: 4.9, reviews: 57, stock: 2, isNew: false, isLimited: true, isRare: true, isSoon: false,
     description: 'Секретна альтернативна картка Rayquaza VMAX (#218/203) із лісовою ілюстрацією. Текстуроване золото-смарагдове тиснення.',
     specs: { height: '8.8 × 6.3 см', material: 'Textured Foil Holo', brand: 'The Pokémon Company', collection: 'Evolving Skies', year: '2024', edition: 'Secret Alt Art' },
     tcgMeta: { type: 'dragon', typeLabel: '🐉 Dragon', rarity: 'Alt Art', cardNumber: '218/203', condition: 'Near Mint (NM)' },
-    images: ['images/prod-37-1.svg','images/prod-37-2.svg','images/prod-37-3.svg'],
+    images: ['images/37.jpg','images/prod-37-2.svg','images/prod-37-3.svg'],
     tags: ['pokemon','cards','rayquaza','altart','rare'] },
 
   { id: 38, name: 'Gengar VMAX Alt Art — Fusion Strike #271', category: 'Картки Pokémon', catKey: 'pokemon-cards', price: 12400, discount: 10, rating: 5.0, reviews: 81, stock: 2, isNew: true, isLimited: true, isRare: true, isSoon: false,
     description: 'Харизматична Alt Art картка Gengar VMAX (#271/264) з сету Fusion Strike. Одна з найпопулярніших карток серед фанатів привидів.',
     specs: { height: '8.8 × 6.3 см', material: 'Textured Foil Holo', brand: 'The Pokémon Company', collection: 'Fusion Strike', year: '2024', edition: 'Secret Alt Art' },
     tcgMeta: { type: 'dark', typeLabel: '🌙 Dark', rarity: 'Alt Art', cardNumber: '271/264', condition: 'Mint (M)' },
-    images: ['images/prod-38-1.svg','images/prod-38-2.svg','images/prod-38-3.svg'],
+    images: ['images/38.jpg','images/prod-38-2.svg','images/prod-38-3.svg'],
     tags: ['pokemon','cards','gengar','altart','limited'] },
 
   { id: 39, name: 'Pokémon Scarlet & Violet 151 Booster Box', category: 'Картки Pokémon', catKey: 'pokemon-cards', price: 5400, discount: 12, rating: 4.9, reviews: 215, stock: 9, isNew: true, isLimited: false, isRare: false, isSoon: false,
     description: 'Запечатаний дисплей бустерів легендарного ювілейного сету 151 (оригінальні 151 покемонів Канто). Офіційна заводська плівка, шанс зловити Charizard ex SAR та Master Ball Reverse Holo!',
     specs: { height: '14 × 12 см (Box)', material: 'Запечатаний дисплей', brand: 'The Pokémon Company', collection: 'Scarlet & Violet 151', year: '2025', edition: 'Booster Box' },
     tcgMeta: { type: 'box', typeLabel: '📦 Sealed Box', rarity: 'Booster Box', cardNumber: 'SV2a / 151', condition: 'Factory Sealed' },
-    images: ['images/prod-39-1.svg','images/prod-39-2.svg','images/prod-39-3.svg'],
+    images: ['images/prod-39-1.jpg','images/prod-39-2.svg','images/prod-39-3.svg'],
     tags: ['pokemon','cards','151','booster','sealed'] },
 
   { id: 40, name: 'Lugia V Alt Art — Silver Tempest #186', category: 'Картки Pokémon', catKey: 'pokemon-cards', price: 7200, discount: 0, rating: 4.8, reviews: 64, stock: 5, isNew: false, isLimited: false, isRare: true, isSoon: false,
     description: 'Атмосферна Alternate Art картка Lugia V (#186/195) із сету Silver Tempest. Темні штормові хвилі та сріблястий голографічний блиск.',
     specs: { height: '8.8 × 6.3 см', material: 'Textured Foil Holo', brand: 'The Pokémon Company', collection: 'Silver Tempest', year: '2024', edition: 'Ultra Rare Alt Art' },
     tcgMeta: { type: 'colorless', typeLabel: '⭐ Colorless', rarity: 'Alt Art', cardNumber: '186/195', condition: 'Near Mint (NM)' },
-    images: ['images/prod-40-1.svg','images/prod-40-2.svg','images/prod-40-3.svg'],
+    images: ['images/40.jpg','images/prod-40-2.svg','images/prod-40-3.svg'],
     tags: ['pokemon','cards','lugia','altart','rare'] },
 ];
 
@@ -875,8 +875,8 @@ function seedDemoDataIfNeeded() {
         city: 'Київ',
         address: 'вул. Хрещатик, 1',
         items: [
-          { id: 1, name: 'Funko POP! Spider-Man No Way Home', category: 'Funko POP!', qty: 2, finalPrice: 757, images: ['images/prod-1-1.svg'] },
-          { id: 5, name: 'Figurine Goku Ultra Instinct — MegaHouse', category: 'Аніме-фігурки', qty: 1, finalPrice: 4500, images: ['images/prod-5-1.svg'] }
+          { id: 1, name: 'Funko POP! Spider-Man No Way Home', category: 'Funko POP!', qty: 2, finalPrice: 757, images: ['images/1.webp'] },
+          { id: 5, name: 'Figurine Goku Ultra Instinct — MegaHouse', category: 'Аніме-фігурки', qty: 1, finalPrice: 4500, images: ['images/prod-5-1.jpg'] }
         ],
         total: 6014,
         status: 'delivered',
@@ -895,7 +895,7 @@ function seedDemoDataIfNeeded() {
         city: 'Київ',
         address: 'вул. Хрещатик, 1',
         items: [
-          { id: 9, name: 'Hot Toys Iron Man MK85 1/6 Scale', category: 'Marvel', qty: 1, finalPrice: 18500, images: ['images/prod-9-1.svg'] }
+          { id: 9, name: 'Hot Toys Iron Man MK85 1/6 Scale', category: 'Marvel', qty: 1, finalPrice: 18500, images: ['images/prod-9-1.jpg'] }
         ],
         total: 18500,
         status: 'processing',
@@ -915,7 +915,7 @@ function seedDemoDataIfNeeded() {
         address: 'просп. Свободи, 15, відд. №3',
         items: [
           { id: 33, name: 'Charizard VMAX Shiny — Shining Fates #SV107', category: 'Картки Pokémon', qty: 1, finalPrice: 6120, images: ['images/prod-33-1.svg'] },
-          { id: 15, name: 'LEGO Icons Botanicals Bouquet 10280', category: 'LEGO', qty: 1, finalPrice: 2160, images: ['images/prod-15-1.svg'] }
+          { id: 15, name: 'LEGO Icons Botanicals Bouquet 10280', category: 'LEGO', qty: 1, finalPrice: 2160, images: ['images/15.jpg'] }
         ],
         total: 8280,
         status: 'shipped',
